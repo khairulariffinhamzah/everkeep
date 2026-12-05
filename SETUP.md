@@ -20,17 +20,18 @@ Run these steps one by one. Ask the user one question at a time, in the language
 
 ### Step 2: Fill in the placeholders
 
-Replace the placeholders in **all** `.md` and `.json` files, except the `_dev/` folder. **Except `{{MEMORY_ROOT}}`:** leave it in `connectors/CONNECTOR.md` and fill it in only in the copy added to the agent's global instructions file (Step 4). That way the memory folder can move to another computer without broken paths.
+Replace the placeholders in **all** `.md` and `.json` files, except the `_dev/` folder. **Except `{{MEMORY_ROOT}}`:** leave it in the files in `connectors/` and fill it in only in the copy added to the agent's global instructions file or skill (Step 4). That way the memory folder can move to another computer without broken paths.
 
 | Placeholder | Value |
 |---|---|
 | `{{AI_NAME}}` | answer 1 |
 | `{{USER_NAME}}` | answer 2 |
 | `{{RELATIONSHIP_STYLE}}` | answer 3 |
+| `{{AI_NAME_LOWER}}` | answer 1 in lowercase, hyphens instead of spaces. Only in `connectors/ANTIGRAVITY-SKILL.md` |
 | `{{SETUP_DATE}}` | today's date, `YYYY-MM-DD`, **from the system** |
 | `{{MEMORY_ROOT}}` | full path of this folder **on this computer**, with `/` (e.g. `C:/Everkeep` or `/home/ali/everkeep`). Only in the connector block |
 
-Then search for `{{` to make sure no placeholder is left (except `{{MEMORY_ROOT}}` in `connectors/CONNECTOR.md`, plus `SETUP.md` and `_dev/`).
+Then search for `{{` to make sure no placeholder is left (except `{{MEMORY_ROOT}}`, `{{AI_NAME_LOWER}}` and `{{AI_NAME}}` in the files in `connectors/`, plus `SETUP.md` and `_dev/`).
 
 Also fill in the `<...>` parts of `core/identity.md` (language, voice) and `core/user.md` (language, time zone, field) from the answers. If the user did not answer something, leave the `<...>` as it is. Never make things up.
 
@@ -55,6 +56,7 @@ Create `diary/YYYY-MM-DD.md` with the first entry. Date and time come from the s
    - **Append** the block from `connectors/CONNECTOR.md` to the end of the file, with `{{MEMORY_ROOT}}` replaced by this folder's path on this computer. Never overwrite existing content.
    - If a `<!-- everkeep:start -->` block is already there, update only that block.
 3. For agents that only have a "Custom Instructions" box, give the user the text to paste themselves.
+   - **Antigravity:** ask whether it runs natively or inside WSL, and follow "Antigravity: if it doesn't know the name" in `connectors/README.md`. It may not read `~/.gemini/GEMINI.md`; if so, install the skill from `connectors/ANTIGRAVITY-SKILL.md` in the home folder it actually uses, with the path form it can read.
 4. **Claude Code (optional):** offer to install the `everkeep-skills` plugin, the auto-trigger wrappers for the skills (see `plugins/everkeep-skills/README.md`).
 5. **Claude Code (optional):** offer the status line that shows the last `save`, session size and today's diary (see `extras/statusline/README.md`). Install with `python extras/statusline/install.py`. If the user already has another status line, ask before using `--force`.
 

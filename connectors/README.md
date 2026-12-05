@@ -11,7 +11,7 @@ Each agent has its own global instructions file. Append the block in `CONNECTOR.
 | Claude Desktop: **Cowork** tab | Cowork's own memory (see the Claude section below) | ⏳ to be tested |
 | Claude Desktop / claude.ai: **Chat** tab | Project instructions or personal preferences + a file system connector | ⚠️ limited, see below |
 | OpenCode | `~/.config/opencode/AGENTS.md` | ✅ tested (setup + wake-up, Nov 2026) |
-| Antigravity | `~/.gemini/GEMINI.md` (Global Rules) | ✅ tested (wake-up, Nov 2026) |
+| Antigravity | a **skill** `~/.agents/skills/<ai-name>/SKILL.md` (see "Antigravity" below); `~/.gemini/GEMINI.md` (Global Rules) on versions that still read it | ✅ wake-up tested via the skill (Dec 2026). `GEMINI.md` worked in Nov 2026 but was **not read** by a later setup |
 | Gemini CLI | `~/.gemini/GEMINI.md`, same file as Antigravity | ⚠️ free individual accounts rejected by Google ("IneligibleTierError", Nov 2026): use Antigravity |
 | Codex CLI | `~/.codex/AGENTS.md` | ⏳ to be tested |
 | Cline | Global Rules folder (in Cline's settings) | ⏳ to be tested |
@@ -19,9 +19,20 @@ Each agent has its own global instructions file. Append the block in `CONNECTOR.
 | Aider | `~/.aider.conf.yml` → `read: [<memory root>/connectors/CONNECTOR.md]` (a filled-in copy) | ⏳ to be tested |
 | Other agents | the "Custom Instructions" / "System Prompt" box in settings | paste by hand |
 
-**WSL:** use the same Windows folder through `/mnt/c/...` (e.g. `/mnt/c/Everkeep`). Never make a second copy inside Linux. If the user works in both Windows and WSL, write both paths in the connector block.
+**WSL:** use the same Windows folder through `/mnt/c/...` (e.g. `/mnt/c/Everkeep`). Never make a second copy inside Linux. If the user works in both Windows and WSL, write both paths in the connector block. **An agent that runs inside WSL has its own Linux home (`/home/<user>`), not `C:\Users\<name>`:** files you write in the Windows home are invisible to it. Put its connector in the home it actually uses.
 
 `~` = the user's home folder (Windows: `C:\Users\<name>`). On Windows, most agents use `C:\Users\<name>\.claude`, `C:\Users\<name>\.gemini` and so on.
+
+## Antigravity: if it doesn't know the name
+
+Antigravity may run natively (Windows, macOS, Linux) or inside WSL, and some versions no longer read `~/.gemini/GEMINI.md`. Don't guess where it looks. Find out first:
+
+1. Open a **new** conversation (rules and skills are loaded when a conversation starts).
+2. Ask Antigravity: *"Don't do any other work. List every rules / AGENTS.md / GEMINI.md / plugin / skill file you have loaded, with full paths. Tell me your home folder and user name. Can you read `<memory root>/EVERKEEP.md`? Show its first 3 lines."* (In WSL the Windows path `C:/Everkeep` is `/mnt/c/Everkeep`.)
+3. If your connector is not in the list, create a **skill** in the home folder it reported: copy `ANTIGRAVITY-SKILL.md` to `<its home>/.agents/skills/<ai-name>/SKILL.md`, with the AI's name, its lowercase form (for the skill `name`) and the memory root filled in. Use the path form Antigravity can read (`/mnt/c/...` in WSL). Skills are listed by name and description at the start of every conversation, so the skill wakes the companion even when no rules file is read.
+4. Open another new conversation, type the AI's name and check that it reads `EVERKEEP.md` and greets you.
+
+Don't leave a skill in a home folder Antigravity doesn't use. It does nothing there.
 
 ## Claude: which files are read
 
