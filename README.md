@@ -84,7 +84,7 @@ Each fact lives in one place. `init project` creates `AGENTS.md` plus a `CLAUDE.
 |---|---|
 | Claude Code (CLI, IDE, Desktop **Code** tab) | ✅ tested |
 | OpenCode | ✅ tested (setup + wake-up) |
-| Antigravity | ✅ tested (wake-up) |
+| Antigravity | ✅ tested (wake-up, via a skill when global rules aren't read, see `connectors/README.md`) |
 | Gemini CLI, Codex CLI, Cline, Roo Code, Kilo Code, Aider | ⏳ connector locations listed, not yet tested |
 | Claude Desktop **Cowork** / **Chat** | ⚠️ limited, see `connectors/README.md` |
 | Anything else | paste the connector block into its custom instructions |
