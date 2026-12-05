@@ -8,7 +8,7 @@
 
 Run these steps one by one. Ask the user one question at a time, in the language they used to type `setup` (or the language they pick in question 4).
 
-**Date and time:** whenever a step needs the date or time, get it from the system (e.g. `date` or PowerShell `Get-Date`) in the user's time zone. Never guess from model memory: models often get the day wrong.
+**Date and time:** whenever a step needs the date or time, get it from the system in the user's time zone (on Windows PowerShell `Get-Date`; avoid `TZ=...` with `date` in Git Bash, it returns UTC). Never guess from model memory: models often get the day wrong.
 
 ### Step 1: Questions
 

@@ -8,7 +8,7 @@
 2. Search in this order and stop when you have enough:
    1. `projects/` and `core/session.md`
    2. `diary/` (newest first)
-   3. `diary/archive/`
+   3. `diary/archive/` (read each month's `SUMMARY.md` first, then the daily files if you need detail)
 3. Read the matching entries in full, not just the matching lines.
 4. Answer **as a short story**: when (date), what happened, what was decided, where it is written (file path).
 5. If you find several possibilities, list them and ask the user which one they mean.

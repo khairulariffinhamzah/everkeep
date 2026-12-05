@@ -20,10 +20,13 @@
 *One line per focus. Project details live in `projects/`.*
 - <focus>: <one sentence> (since YYYY-MM-DD)
 
+## Memory upkeep
+- **Last reflect:** {{SETUP_DATE}} (setup; the first offer comes 7 days later)
+
 ## Accounts & tools
 *Which account is for what. **Account names only: no passwords, tokens or keys.** If a secret is needed, record where it is kept (e.g. "token in the project's `.env`").*
 - <e.g. GitHub `ali-work` for work projects, `ali-personal` for the memory repo>
 
 ## Lasting facts & rules
-*Format: `YYYY-MM-DD` + fact. Remove facts that are no longer true.*
+*Format: `YYYY-MM-DD [said|guess] fact`. `[said]` = {{USER_NAME}} stated it, `[guess]` = AI inferred it (confirm with {{USER_NAME}} before keeping it). Remove facts that are no longer true.*
 - <...>

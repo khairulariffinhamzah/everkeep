@@ -52,6 +52,10 @@ the order form is done, the WhatsApp button is next. Carry on?
 | `remember ...` | Stores one lasting fact |
 | `do you remember ...` | Searches past diary and project notes |
 | `log decision` | Records a decision and why, in the project file |
+| `reflect` | Looks back over the diary: weekly review, stale facts, monthly summaries (also offered every 7 days at wake up) |
+| `remind me ...` / `reminders` | Keeps promises and reminders, shown when you wake the AI |
+| `what did you learn` / `forget that` | Shows or removes what the AI learned from your corrections |
+| `memory check` | Read-only health check of the memory (secrets, sizes, broken paths, remote) |
 | `compact memory` | Trims memory that has grown too long |
 | `new skill` | Creates your own skill |
 | `commit memory` / `push memory` | Keeps memory history in git |

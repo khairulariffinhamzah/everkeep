@@ -43,6 +43,10 @@ Aider / ... ─┘
 | `remember ...` | Simpan satu fakta kekal |
 | `do you remember ...` | Cari dalam diari dan projek lama |
 | `log decision` | Log keputusan dan sebabnya dalam fail projek |
+| `reflect` | Tinjau semula diari: ringkasan mingguan, fakta basi, ringkasan bulanan (juga ditawar tiap 7 hari masa wake up) |
+| `remind me ...` / `reminders` | Simpan janji dan peringatan, disebut bila anda panggil AI |
+| `what did you learn` / `forget that` | Tunjuk atau buang apa yang AI belajar daripada teguran anda |
+| `memory check` | Semakan kesihatan memori (rahsia, saiz, laluan rosak, remote), baca sahaja |
 | `compact memory` | Padatkan memori yang terlalu panjang |
 | `new skill` | Cipta kemahiran sendiri |
 | `commit memory` / `push memory` | Simpan sejarah memori dalam git |

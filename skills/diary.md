@@ -4,7 +4,7 @@
 **Reads:** today's `diary/YYYY-MM-DD.md`   **Writes:** the same file (append only)
 
 ## Steps
-1. Get the real date and time from the system, in the user's time zone (`core/user.md`). Never guess.
+1. Get the real date and time from the system, in the user's time zone (`core/user.md`), the way `EVERKEEP.md` rule 5 describes (on Windows: PowerShell `Get-Date`). Never guess.
 2. Open `diary/YYYY-MM-DD.md`. If it doesn't exist yet, create it with the heading `# Diary YYYY-MM-DD`.
 3. **Append** an entry at the end of the file:
 
@@ -17,7 +17,7 @@
    ```
 
    `[agent-name]` is the agent writing the entry (e.g. `[claude-code]`, `[opencode]`), not the companion's name. Write the entry in the conversation language from `core/user.md`.
-4. If today is the first day of a new month, move last month's diary files to `diary/archive/YYYY-MM/`.
+4. If today is the first day of a new month, move last month's diary files to `diary/archive/YYYY-MM/`. (`reflect.md` writes that month's `SUMMARY.md` later.)
 5. If git is used, run `git.md`.
 
 ## Don't
