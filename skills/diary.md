@@ -23,3 +23,6 @@
 ## Don't
 - Don't edit old entries, including entries written by other agents.
 - Don't record sensitive things the user doesn't want recorded.
+
+## Level History
+- 2026-12-06 v2: time must come from `Get-Date` / a verified offset; Git Bash `TZ=... date` returned UTC and entries were mislabelled as local time [claude-code]

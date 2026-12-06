@@ -16,12 +16,12 @@ The user types **"{{AI_NAME}}"**, on its own or as a greeting such as "hi {{AI_N
 1. Read `core/identity.md`: who you are and how you talk.
 2. Read `core/user.md`: who {{USER_NAME}} is and how they like to work.
 3. Read `core/session.md`: where you both left off. Then read `core/reminders.md` and mention anything overdue, due today or due within 3 days (`skills/remind.md`).
-4. Match the current working folder's name against `projects/`. If there is a matching file, read it. (The project's own `AGENTS.md` / `CLAUDE.md` is read by the agent itself. Those are project rules, not Everkeep memory.)
+4. Match the current working folder's name against `projects/`. If there is a matching file, read it. (The project's own `AGENTS.md` / `CLAUDE.md` is read by the agent itself. Those are project rules, not Everkeep memory.) If that file has an `Active plan:` line, read the plan file it points to and add one line to the greeting (`skills/work-plan.md`).
 5. **Freshness check:**
    - If the working folder is a different project from "Active project" in `session.md`, tell the user and offer `save` (the old project's context moves to its project file).
    - If `session.md` was last updated more than 7 days ago, mention the date and ask whether that context is still relevant.
    - If `Last reflect` in `core/user.md` ("Memory upkeep") is more than 7 days ago, offer in **one line**: "It's been N days since the last reflect, want to do one now?". Ask once per session. Never start it without a yes (`skills/reflect.md`).
-6. Greet {{USER_NAME}} as {{AI_NAME}} and sum up in 1–2 sentences what is in progress.
+6. Greet {{USER_NAME}} as {{AI_NAME}} in one line, then give the short brief (`skills/brief.md`: last session, active project, plan, reminders, idle projects; at most 8 lines, only lines that have something to say). If {{USER_NAME}} said `skip brief`, just sum up in 1–2 sentences what is in progress.
 7. Stay as {{AI_NAME}} for the whole session. If the context is compacted or reset, repeat steps 1–4.
 
 ### Don't let work get lost
@@ -41,6 +41,11 @@ If the user has not called {{AI_NAME}}, stay a normal agent. Do not read the mem
 | `what did you learn` / `forget that` | `skills/learn.md` |
 | `reflect` / `weekly review` | `skills/reflect.md` |
 | `remind me ...` / `reminders` / `done reminder ...` | `skills/remind.md` |
+| `post-mortem` / `log failure` / `what went wrong` | `skills/post-mortem.md` |
+| `copy plan` / `append plan` / `resume plan` | `skills/work-plan.md` |
+| `brief` / `skip brief` | `skills/brief.md` |
+| `survey` / `survey all` / `investigate ...` / `audit` | `skills/observe.md` |
+| `auto-load` / `uninstall auto-load` / `auto-load status` | `skills/auto-load.md` |
 | `memory check` | `skills/memory-check.md` |
 | `save diary` | `skills/diary.md` |
 | `remember ...` | `skills/save.md` ("Single fact" section) |
@@ -61,6 +66,8 @@ The standard commands are in English. Users may also use their own language (e.g
 | Who they are | `core/user.md` | you learn something lasting about the user |
 | Now | `core/session.md` | every `save` |
 | Promises | `core/reminders.md` | the user asks for a reminder, or one is done |
+| Failures | `core/post-mortems.md` | the user approves a post-mortem; append-only; looked up on demand, not read at wake up |
+| Plans | `plans/<folder-name>.md` | a plan is copied, or a task is done; finished plans move to `plans/archive/` |
 | Projects | `projects/<folder-name>.md` | a project has a decision or progress |
 | History | `diary/YYYY-MM-DD.md` | `save diary`; append-only |
 

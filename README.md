@@ -56,6 +56,11 @@ the order form is done, the WhatsApp button is next. Carry on?
 | `remind me ...` / `reminders` | Keeps promises and reminders, shown when you wake the AI |
 | `what did you learn` / `forget that` | Shows or removes what the AI learned from your corrections |
 | `memory check` | Read-only health check of the memory (secrets, sizes, broken paths, remote) |
+| `post-mortem` / `log failure` | Blameless log of what went wrong, why and what to do differently (`core/post-mortems.md`) |
+| `copy plan` / `resume plan` | Turns an approved plan into a checklist and resumes it after a context reset |
+| `brief` / `skip brief` | The short "where are we" given at wake up (at most 8 lines) |
+| `survey` / `investigate ...` / `audit` | Read-only inspection of the project in the working folder |
+| `auto-load` | Claude Code only: wakes the companion automatically (shows the change, asks first, reversible) |
 | `compact memory` | Trims memory that has grown too long |
 | `new skill` | Creates your own skill |
 | `commit memory` / `push memory` | Keeps memory history in git |

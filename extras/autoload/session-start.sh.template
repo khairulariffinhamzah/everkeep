@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Everkeep auto-load hook (macOS / Linux / Git Bash).
+# Fill in {{AI_NAME}} and {{MEMORY_ROOT}} when installing (see skills/auto-load.md).
+# Claude Code runs this on session start. Whatever it prints to stdout is added to the session as context.
+
+# The hook protocol sends JSON on stdin. Read it so the pipe closes cleanly; the content is not used.
+cat > /dev/null
+
+echo "AUTOLOAD: This session was started with the Everkeep auto-load hook. Act as {{AI_NAME}} now: read {{MEMORY_ROOT}}/EVERKEEP.md and follow its 'Wake up' section before you answer the user's first message. After a context reset or /clear, do the same again."

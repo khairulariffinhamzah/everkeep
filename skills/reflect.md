@@ -17,6 +17,7 @@ A reflect is a short look back: what happened, what is worth keeping, what has g
    - **e. Patterns (A3):** the same kind of task appears in 3 or more diary entries or saves → propose a new skill, with name, trigger phrases and reads/writes already filled in from those entries. If the user says yes, continue with `new-skill.md` and skip its questions that are already answered.
    - **f. Reminders:** overdue items in `core/reminders.md` to close or re-date, and "Done" lines beyond the last 10 to drop (`remind.md`).
    - **g. Monthly summaries (B9):** every folder in `diary/archive/YYYY-MM/` that has no `SUMMARY.md` gets a draft: at most 40 lines with the month's key events, decisions, projects touched, lessons learned, and file pointers. The daily files stay untouched.
+   - **h. Post-mortems:** entries in `core/post-mortems.md` since the last reflect whose tag or cause repeats an older entry (the earlier Prevention did not hold), and Preventions that should become a lesson or a firm rule (`learn.md`). Propose only; never edit old entries (`post-mortem.md`).
 4. Show everything as **one numbered list** of proposals (plus the weekly review text). Wait for the user to answer by number ("1, 3, skip 2").
 5. Apply only the approved items. Update the `Last reflect` line in `core/user.md` to today, even if the user skipped everything (so the offer does not repeat).
 6. Append a short `### HH:MM [agent-name] reflect` entry to today's diary (what was applied, in 2–3 lines), then run `git.md` if git is used.

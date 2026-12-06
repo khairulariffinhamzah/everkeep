@@ -13,7 +13,7 @@ Run every command against the memory root (the folder that contains `EVERKEEP.md
    - `{{...}}` in `core/`, `EVERKEEP.md`, `AGENTS.md` → `FAIL` (setup or a template port went wrong). Don't scan `projects/` and `diary/`: they may mention placeholders when describing a template port.
    - `<...>` style fill-ins in `core/*.md` → `WARN`, with the count and file names ("not filled in yet"; the user decides whether to fill them).
 2. **File sizes.** `core/session.md` over 80 lines → `WARN`, over 150 → `FAIL` (run `compact.md`). `core/user.md` over 200 → `WARN`, over 250 → `FAIL`. A `projects/*.md` file over 200 lines → `WARN`. The diary has no limit.
-3. **Secrets.** Search every text file (skip `.git/` and this file, which lists the patterns) for: `sk-` / `ghp_` / `github_pat_` / `AKIA` keys, `BEGIN ... PRIVATE KEY`, lines like `password|token|api_key|secret` followed by `:` or `=` and a long value, and card-like numbers of 13–19 digits. Any hit → `FAIL`. Report only `file:line` and the kind of match. **Never print the matched value.**
+3. **Secrets.** Search every text file (skip `.git/` and this file, which lists the patterns) for: `sk-` / `ghp_` / `github_pat_` / `AKIA` keys, `BEGIN ... PRIVATE KEY`, lines like `password|token|api_key|secret` followed by `:` or `=` and a long value, and card-like numbers of 13–19 digits. Any hit → `FAIL`. Report only `file:line` and the kind of match. **Never print the matched value.** A hit whose value itself contains an obvious placeholder word (`your`, `replace`, `example`, `placeholder`, `xxx`, `...`, `<...>`, `${...}`, `changeme`) is **not** a hit: don't list it, only add one line `N placeholder-looking values ignored`. If you are not sure that a value is a placeholder, treat it as a hit.
 4. **Git and remote.**
    - Not a git repo → `WARN` (no history, no undo).
    - Uncommitted changes → `WARN` (offer `git.md`).
@@ -33,3 +33,6 @@ Show a short table (check, result, one-line detail), then at most 3 suggested fi
 - Don't print secrets, tokens or the matched value, even when reporting a hit.
 - Don't read memories that are not this memory root (for example, another companion's folder).
 - Don't push anything. This check only looks.
+
+## Level History
+- 2026-12-06 v2: placeholder-looking values (`sk-your...`, `REPLACE`) no longer count as secrets; a dry run on another memory gave false FAILs [claude-code]

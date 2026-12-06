@@ -27,3 +27,6 @@
 - Don't store secrets.
 - Don't duplicate rules already in the project's `AGENTS.md` / `CLAUDE.md` into Everkeep.
 - Don't delete facts about the user without a clear reason.
+
+## Level History
+- 2026-12-06 v2: same time fix as `diary.md` (UTC was written as local time) [claude-code]

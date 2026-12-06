@@ -47,6 +47,11 @@ Aider / ... ─┘
 | `remind me ...` / `reminders` | Simpan janji dan peringatan, disebut bila anda panggil AI |
 | `what did you learn` / `forget that` | Tunjuk atau buang apa yang AI belajar daripada teguran anda |
 | `memory check` | Semakan kesihatan memori (rahsia, saiz, laluan rosak, remote), baca sahaja |
+| `post-mortem` / `log failure` | Log kegagalan tanpa salah-menyalah: apa berlaku, sebab, apa nak buat lain (`core/post-mortems.md`) |
+| `copy plan` / `resume plan` | Tukar pelan yang diluluskan jadi senarai semak dan sambung selepas konteks reset |
+| `brief` / `skip brief` | Ringkasan "kita di mana" masa wake up (maksimum 8 baris) |
+| `survey` / `investigate ...` / `audit` | Semakan projek dalam folder kerja, baca sahaja |
+| `auto-load` | Claude Code sahaja: bangunkan pendamping secara automatik (tunjuk perubahan, tanya dulu, boleh dibatalkan) |
 | `compact memory` | Padatkan memori yang terlalu panjang |
 | `new skill` | Cipta kemahiran sendiri |
 | `commit memory` / `push memory` | Simpan sejarah memori dalam git |
