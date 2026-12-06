@@ -12,7 +12,7 @@ Each agent has its own global instructions file. Append the block in `CONNECTOR.
 | Claude Desktop / claude.ai: **Chat** tab | Project instructions or personal preferences + a file system connector | ⚠️ limited, see below |
 | OpenCode | `~/.config/opencode/AGENTS.md` | ✅ tested (setup + wake-up, Nov 2026) |
 | Antigravity | a **skill** `~/.agents/skills/<ai-name>/SKILL.md` (see "Antigravity" below); `~/.gemini/GEMINI.md` (Global Rules) on versions that still read it | ✅ wake-up tested via the skill (Dec 2026). `GEMINI.md` worked in Nov 2026 but was **not read** by a later setup |
-| Gemini CLI | `~/.gemini/GEMINI.md`, same file as Antigravity | ⚠️ free individual accounts rejected by Google ("IneligibleTierError", Nov 2026): use Antigravity |
+| Gemini CLI | `~/.gemini/GEMINI.md`, same file as Antigravity | ⚠️ **being replaced by Antigravity CLI** (free and Google One accounts were moved on 2026-06-18, per its docs); free accounts were also rejected earlier ("IneligibleTierError", Nov 2026): use Antigravity |
 | Codex CLI | `~/.codex/AGENTS.md` | ⏳ to be tested |
 | Cline | Global Rules folder (in Cline's settings) | ⏳ to be tested |
 | Roo Code / Kilo Code | `~/.roo/rules/` / `~/.kilocode/rules/` | ⏳ to be tested |
@@ -33,6 +33,16 @@ Antigravity may run natively (Windows, macOS, Linux) or inside WSL, and some ver
 4. Open another new conversation, type the AI's name and check that it reads `EVERKEEP.md` and greets you.
 
 Don't leave a skill in a home folder Antigravity doesn't use. It does nothing there.
+
+## Antigravity CLI (`agy`), the successor of Gemini CLI
+
+Read from Google's migration guide (Dec 2026); **not tested here yet**. Check against the current docs before relying on it.
+
+- **Instructions:** no change. `AGENTS.md` / `GEMINI.md` work the same, and the global files `~/.gemini/GEMINI.md` and `~/.gemini/config/GEMINI.md` are read. Limits: 24 KB per rules file, about 20,000 tokens for all rules together.
+- **Skills:** global `~/.gemini/skills/` and `~/.gemini/config/skills/` still load; workspace skills moved from `.gemini/skills/` to `.agents/skills/`. The Antigravity skill above already uses `.agents/skills/`.
+- **Folders outside the workspace:** there is no `--include-directories` flag. Access is off by default (`allowNonWorkspaceAccess` in `~/.gemini/antigravity-cli/settings.json`). It is a global setting that opens every folder to every session, so don't turn it on only to reach the memory root: use the skill, which reads `EVERKEEP.md` through the path it can read.
+- **Install:** Windows `irm https://antigravity.google/cli/install.ps1 | iex`; Linux/macOS `curl -fsSL https://antigravity.google/cli/install.sh | bash`. WSL is not documented.
+- Use the check in the section above (list the loaded files, home folder, and whether it can read `EVERKEEP.md`) before assuming it behaves like the desktop app.
 
 ## Claude: which files are read
 
