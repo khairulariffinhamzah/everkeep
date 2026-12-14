@@ -110,7 +110,7 @@ Work memory holds **work only**. Anything personal stays in the companion memory
 
 8. **Show the user everything before writing:** the `AGENTS.md` draft or the block to be added, the `.gitignore` lines, the list of `.everkeep/` files. Wait for a yes. `AGENTS.md` is shared with anyone who opens the project.
 9. **Optional:** if the user uses Gemini CLI, offer a `GEMINI.md` containing `@AGENTS.md`.
-10. **Everkeep memory:** if `projects/<folder-name>.md` doesn't exist yet, create it from `projects/_template.md`. Fill in **only Folder, Project rules (the `AGENTS.md` path), Work memory (the `.everkeep/` path and its Sharing mode) and Status**. Don't copy anything from `AGENTS.md` or `.everkeep/`.
+10. **Everkeep memory:** if `projects/<folder-name>.md` doesn't exist yet, create it from `projects/_template.md`. Fill in **only Folder, Project rules (the `AGENTS.md` path), Work memory (the `.everkeep/` path and its Sharing mode) and Status** (one of `idea`, `building`, `live`, `paused`; ask if unsure). Leave the other sections as the template has them. Don't copy anything from `AGENTS.md` or `.everkeep/`.
 11. **Existing plan:** if `plans/<folder-name>.md` exists in the Everkeep root (the old location), offer to move it to `.everkeep/plan.md` and archive the old file to `plans/archive/<folder-name>-YYYYMMDD.md`.
 12. If the memory root is a git repo, run `git.md` for it (the new `projects/<folder-name>.md`, and the archived plan if step 11 moved one), as every save does. **Don't commit the project repo** unless the user asks.
 13. Report the files created, in the project and in the memory, and whether the memory commit was made.
@@ -125,3 +125,4 @@ Work memory holds **work only**. Anything personal stays in the companion memory
 - 2026-12-14 v2: adds the project work memory `.everkeep/` and the `AGENTS.md` block, so any harness can resume the work without the companion being called; commit/ignore/team chosen from the repo's visibility [claude-code]
 - 2026-12-14 v4: block: `decisions.md` only for real choices (agents logged trivial ones); how to create a missing `state.md` / `log.md` in a team clone (PiG invented its own format) [claude-code]
 - 2026-12-14 v3: step 12 commits the memory root through `git.md`, like every save; a test left `projects/<folder-name>.md` uncommitted [claude-code]
+- 2026-12-14 v5: step 10: Status is one of the four values, and the other sections stay as in the template (PiG wrote `sandbox` and filled in Personal context) [claude-code]
