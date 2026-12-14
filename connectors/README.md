@@ -19,7 +19,7 @@ Each agent has its own global instructions file. Append the blocks in `CONNECTOR
 | Antigravity CLI (`agy`) | `~/.gemini/config/AGENTS.md` (global rules, loaded in every session) | ✅ wake-up and work-global block tested (agy 1.3.3, WSL, Dec 2026) |
 | Gemini CLI | `~/.gemini/GEMINI.md`, same file as Antigravity | ⚠️ **being replaced by Antigravity CLI** (free and Google One accounts were moved on 2026-06-18, per its docs); free accounts were also rejected earlier ("IneligibleTierError", Nov 2026): use Antigravity |
 | Codex CLI | `~/.codex/AGENTS.md` | ⏳ to be tested |
-| PiG (Pi-based) | `~/.pig/agent/AGENTS.md` (PiG never reads `~/.pi`) | ✅ work-global block and project `AGENTS.md` tested (Dec 2026); wake-up not tested |
+| PiG (Pi-based) | `~/.pig/agent/AGENTS.md` (PiG never reads `~/.pi`) | ✅ companion wake-up, work-global block and project `AGENTS.md` tested (Dec 2026) |
 | Cline | Global Rules folder (in Cline's settings) | ⏳ to be tested |
 | Roo Code / Kilo Code | `~/.roo/rules/` / `~/.kilocode/rules/` | ⏳ to be tested |
 | Aider | `~/.aider.conf.yml` → `read: [<memory root>/connectors/CONNECTOR.md]` (a filled-in copy) | ⏳ to be tested |

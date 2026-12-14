@@ -11,6 +11,7 @@ Newest first. Each entry gives the template commit range it covers (`after..last
 - This `CHANGELOG.md`.
 - Antigravity CLI (`agy`): the connector now goes in `~/.gemini/config/AGENTS.md`, its global rules file (tested: wake-up and project work memory). `agy` does not read `~/.gemini/GEMINI.md` or skills in `~/.agents/skills/`. See `connectors/README.md`.
 - `SETUP.md` Step 6 points new users to `init project`.
+- PiG: companion wake-up tested with the companion block in `~/.pig/agent/AGENTS.md` (`connectors/README.md`).
 
 **After updating**
 - The update itself writes the template record into `SETUP.md`.
