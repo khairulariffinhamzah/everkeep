@@ -48,7 +48,7 @@ Disimpan. kedai-kek/.everkeep/state.md: Next = uji butang di telefon.
 Sesi dan log dikemas kini.
 ```
 
-- **Bangun** membaca siapa Mira, siapa anda, di mana anda berhenti, peringatan anda, dan projek semasa. Anda mendapat ringkasan pendek (maksimum 8 baris). Taip `skip brief` jika anda hanya mahu satu baris.
+- **Bangun** membaca siapa Mira, siapa anda, di mana anda berhenti, peringatan anda, dan projek semasa — dari satu cache kecil (`core/digest.md`), jadi ia cepat dan jimat. Anda mendapat ringkasan pendek (maksimum 8 baris). Taip `skip brief` jika anda hanya mahu satu baris.
 - **Save** menulis progres projek ke dalam folder `.everkeep/` projek itu, dan konteks peribadi ke dalam memori. Mira juga menawarkan `save` bila anda minta diri, tukar projek atau siap kerja besar.
 - Arahan dalam bahasa anda sendiri pun berfungsi (contohnya `simpan`, `tolong ingat`).
 

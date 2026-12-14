@@ -48,7 +48,7 @@ Saved. kedai-kek/.everkeep/state.md: Next = test the button on mobile.
 Session and log updated.
 ```
 
-- **Waking up** reads who Mira is, who you are, where you stopped, your reminders, and the current project. You get a short brief (at most 8 lines). Type `skip brief` if you only want one line.
+- **Waking up** reads who Mira is, who you are, where you stopped, your reminders, and the current project — from one small cache (`core/digest.md`), so it is fast and cheap. You get a short brief (at most 8 lines). Type `skip brief` if you only want one line.
 - **Saving** writes project progress into the project's `.everkeep/` folder and personal context into the memory. Mira also offers to save when you say goodbye, switch projects or finish a big task.
 - Commands in your own language work too (for example Malay `simpan`, `tolong ingat`).
 

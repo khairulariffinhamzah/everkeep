@@ -2,7 +2,18 @@
 
 Newest first. Each entry gives the template commit range it covers (`after..last`; an open range `after..` is the release in progress). To get these changes into an existing memory, type `update everkeep` (see `UPDATE.md`).
 
-## 2026-12-14: `update everkeep` (`4a49dec..`)
+## 2026-12-14: token-lean wake-up (`e8a8080..`)
+
+**What's new**
+- Wake-up reads one small cache, `core/digest.md` (~40 lines), instead of the four `core/` files in full: a typical wake-up now reads ~4× less and makes fewer round trips (`EVERKEEP.md` → Wake up).
+- The digest rebuilds itself: every `save`, `remember`, reminder add/done, `compact` and `reflect` rewrites it; if it is missing or stale (older than `core/session.md`), the next wake-up rebuilds it. It is a cache — agents write it without asking.
+- Wake-up reads only the top 30 lines of the active project's `projects/<name>.md`, and never opens skill files (the reminder and brief rules are inline in `EVERKEEP.md`).
+- Size caps keep memories lean: `core/user.md` ≤ 80 lines and `projects/*.md` ≤ 60 lines (older `##` sections move to `projects/archive/`, content is never deleted); `memory check` flags the new limits and a stale digest.
+
+**After updating**
+- Nothing to do: the digest builds itself at your next wake-up or `save`. The first wake-up after the update is a little slower (it reads the four files once to build the cache).
+
+## 2026-12-14: `update everkeep` (`4a49dec..e8a8080`)
 
 **What's new**
 - `update everkeep` (Malay `kemas kini everkeep`) updates your memory to the latest template from any agent: `UPDATE.md`, `skills/update.md`, `extras/update/update.py`. Personal files (`core/`, `diary/`, `plans/`, `projects/`) are never touched; your own edits to system files are kept through a three-way merge; real conflicts are shown to you, never written.

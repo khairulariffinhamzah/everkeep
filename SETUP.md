@@ -35,7 +35,7 @@ Replace the placeholders in **all** `.md` and `.json` files, except the `_dev/` 
 
 Then search for `{{` to make sure no placeholder is left (except `{{MEMORY_ROOT}}`, `{{AI_NAME_LOWER}}` and `{{AI_NAME}}` in the files in `connectors/`, plus `SETUP.md` and `_dev/`).
 
-Also fill in the `<...>` parts of `core/identity.md` (language, voice) and `core/user.md` (language, time zone, field) from the answers. If the user did not answer something, leave the `<...>` as it is. Never make things up.
+Also fill in the `<...>` parts of `core/identity.md`, `core/user.md` and `core/digest.md` (language, time zone, field, voice) from the answers. If the user did not answer something, leave the `<...>` as it is. Never make things up.
 
 ### Step 3: Record the setup
 

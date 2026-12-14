@@ -19,7 +19,7 @@ A reflect is a short look back: what happened, what is worth keeping, what has g
    - **g. Monthly summaries (B9):** every folder in `diary/archive/YYYY-MM/` that has no `SUMMARY.md` gets a draft: at most 40 lines with the month's key events, decisions, projects touched, lessons learned, and file pointers. The daily files stay untouched.
    - **h. Post-mortems:** entries in `core/post-mortems.md` since the last reflect whose tag or cause repeats an older entry (the earlier Prevention did not hold), and Preventions that should become a lesson or a firm rule (`learn.md`). Propose only; never edit old entries (`post-mortem.md`).
 4. Show everything as **one numbered list** of proposals (plus the weekly review text). Wait for the user to answer by number ("1, 3, skip 2").
-5. Apply only the approved items. Update the `Last reflect` line in `core/user.md` to today, even if the user skipped everything (so the offer does not repeat).
+5. Apply only the approved items. Update the `Last reflect` line in `core/user.md` to today, even if the user skipped everything (so the offer does not repeat). Then **rebuild `core/digest.md`** from the four sources (`save.md` step 6: it is a cache).
 6. Append a short `### HH:MM [agent-name] reflect` entry to today's diary (what was applied, in 2–3 lines), then run `git.md` if git is used.
 7. Report in 2–4 lines: what was applied, what was skipped.
 

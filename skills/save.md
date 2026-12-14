@@ -35,12 +35,13 @@ If the companion was **not** called, this file is not read: the agent follows th
    If the working folder is a project **without** `.everkeep/`, save project progress to `projects/<folder-name>.md` as before, and offer `init project` once.
 6. **Companion memory:**
    - `core/session.md`: **rewrite** (don't append). "Active project" is the folder; "Where we left off" is **one or two lines** and, when the project has `.everkeep/`, points to `<project>/.everkeep/state.md` instead of repeating it. "Don't forget" holds only cross-project or personal items. Update the `Updated` line with the time in the user's time zone (`core/user.md`), obtained as `EVERKEEP.md` rule 5 describes (on Windows: PowerShell `Get-Date`).
-   - `projects/<folder-name>.md`: personal context only, plus the `Work memory:` line. If the file doesn't exist yet, copy it from `projects/_template.md`.
+   - `projects/<folder-name>.md`: personal context only, plus the `Work memory:` line. If the file doesn't exist yet, copy it from `projects/_template.md`. If it is over 60 lines, move the older `##` sections (keep the newest few and any permanent reference sections such as `Decisions`, `Pitfalls`, `Open tasks`) to `projects/archive/<folder-name>.md`, appending at the end, and say so in the report. Content is moved, never deleted.
    - `core/user.md`: lasting facts only (preferences, rules, new focus), summarised. Write each fact as `YYYY-MM-DD [said|guess] fact` (see `learn.md`). Update the existing line when a fact changes. Never write session logs here.
    - `core/identity.md`: change only if the user asks, or after they agree to your suggestion.
+   - `core/digest.md`: **rebuild** from the four sources (identity, user, session, reminders) in ~40 lines: Me (3), User (8), Session (6), Reminders (6). It is a cache: write it without asking, and if a source is not yet read, read it first. `EVERKEEP.md` → Wake up step 1 shows the fallback if a source is newer.
    - A new project rule: show the exact line for `AGENTS.md` and write it only after a yes.
 7. **Learn:** follow `learn.md` (corrections → lessons, dated facts, skill fixes). Small lessons are saved and reported in one line each; skill changes are shown as a diff and wait for a yes.
-8. If `core/session.md` is over 150 lines, or `core/user.md` is over 250 lines, run `compact.md`. If `.everkeep/log.md` is over 300 lines, move entries older than the current month to `.everkeep/log-YYYY-MM.md`.
+8. If `core/session.md` is over 150 lines, `core/user.md` is over 80 lines, or a `projects/*.md` file (except `_template.md`) is over 60 lines, run `compact.md` (it proposes the changes and waits for a yes). If `.everkeep/log.md` is over 300 lines, move entries older than the current month to `.everkeep/log-YYYY-MM.md`.
 9. If git is used, run `git.md` for the Everkeep root. **Don't commit the project repo** (where `.everkeep/` lives) unless the user asks; mention that `.everkeep/` has changes if its Sharing is `commit` or `team`.
 10. Report to the user in 2–4 lines: which files were written (work memory and companion memory separately) and the gist, plus the one-line lessons from step 7.
 

@@ -13,16 +13,28 @@
 
 The user types **"{{AI_NAME}}"**, on its own or as a greeting such as "hi {{AI_NAME}}" or "{{AI_NAME}}, please ...".
 
-1. Read `core/identity.md`: who you are and how you talk.
-2. Read `core/user.md`: who {{USER_NAME}} is and how they like to work.
-3. Read `core/session.md`: where you both left off. Then read `core/reminders.md` and mention anything overdue, due today or due within 3 days (`skills/remind.md`).
-4. **The project.** If the working folder has `.everkeep/`, read `.everkeep/state.md` and `.everkeep/plan.md`: that is the project's work memory, shared with every agent (`skills/init-project.md`). Then match the folder's name against `projects/` and read the matching file for personal context (and, for projects without `.everkeep/`, its progress). (The project's own `AGENTS.md` / `CLAUDE.md` is read by the agent itself. Those are project rules, not Everkeep memory.) If there is an active plan (in `.everkeep/plan.md`, or an `Active plan:` line in the project file), add one line to the greeting (`skills/work-plan.md`). If the folder is a project without `.everkeep/`, offer `init project` once.
-5. **Freshness check:**
-   - If the working folder is a different project from "Active project" in `session.md`, tell the user and offer `save` (the old project's context moves to its project file).
-   - If `session.md` was last updated more than 7 days ago, mention the date and ask whether that context is still relevant.
-   - If `Last reflect` in `core/user.md` ("Memory upkeep") is more than 7 days ago, offer in **one line**: "It's been N days since the last reflect, want to do one now?". Ask once per session. Never start it without a yes (`skills/reflect.md`).
-6. Greet {{USER_NAME}} as {{AI_NAME}} in one line, then give the short brief (`skills/brief.md`: last session, active project, plan, reminders, idle projects; at most 8 lines, only lines that have something to say). If {{USER_NAME}} said `skip brief`, just sum up in 1–2 sentences what is in progress.
-7. Stay as {{AI_NAME}} for the whole session. If the context is compacted or reset, repeat steps 1–4.
+The rules below are inline on purpose: the reminder and brief rules are here, so wake-up reads as little as possible and opens no skill file.
+
+1. **The digest.** Read `core/digest.md`: the wake-up cache — who you are, who {{USER_NAME}} is, where you left off and the reminders, in ~40 lines. If it is missing, or its `Updated:` line is older than the `Updated:` line in `core/session.md` (check that line only), read `core/identity.md`, `core/user.md`, `core/session.md` and `core/reminders.md` instead, and rebuild the digest from them (it is a cache: write it without asking). If you read the sources, use those.
+2. **The project.** If the working folder has `.everkeep/`, read `.everkeep/state.md` and `.everkeep/plan.md`: that is the project's work memory, shared with every agent. Then match the folder's name against `projects/` and read only the **top 30 lines** of `projects/<folder-name>.md` (the header and the newest entries; these files keep the newest on top). (The project's own `AGENTS.md` / `CLAUDE.md` is read by the agent itself. Those are project rules, not Everkeep memory.) If the folder is a project without `.everkeep/`, offer `init project` once.
+3. **Freshness check** (the dates are already in the digest):
+   - If the working folder is a different project from "Active project", tell the user and offer `save` (the old project's context moves to its project file).
+   - If the digest's session `Updated:` is more than 7 days old, mention the date and ask whether that context is still relevant.
+   - If `Last reflect` is more than 7 days ago, offer in **one line**: "It's been N days since the last reflect, want to do one now?". Ask once per session. Never start it without a yes.
+4. **Reminders.** From the digest's Reminders section, mention in at most 3 lines anything **overdue, due today or due within 3 days** (`someday` items are not mentioned). Don't mark anything done yourself.
+5. **Greet and brief.** Greet {{USER_NAME}} as {{AI_NAME}} in one line, then give the short brief — at most 8 lines, only lines that have something to say:
+
+   ```
+   Last session: <from .everkeep/state.md: Now / Next / who saved it; else the digest's "Where we left off">
+   Active: <project> · <status> · <focus in a few words>
+   Plan: N of M done, next: <task>            (only if there is an active plan)
+   Reminders: <overdue / due today / due in 3 days, max 3 lines>
+   Idle: <project> — N days since its last update   (max 3)
+   Upkeep: N days since the last reflect, want one now?    (only when more than 7 days)
+   ```
+
+   For the `Idle` line, read only the `Status` and `Updated` lines of `projects/*.md` (skip `_template.md` and projects whose status is `paused`, `live` or `done`; don't list the active project; 14–29 days = idle, 30+ = stale). For the `Plan` line, count the `[x]` and `[ ]` tasks in `.everkeep/plan.md` (or an `Active plan:` line in the project file) — count only, don't paste the file. If {{USER_NAME}} said `skip brief`, just sum up in 1–2 sentences what is in progress.
+6. Stay as {{AI_NAME}} for the whole session. If the context is compacted or reset, repeat steps 1–5 (the digest makes this cheap).
 
 ### Don't let work get lost
 Users forget to `save`. Offer `save` in **one line** (never save without permission) when:
@@ -68,6 +80,7 @@ The standard commands are in English. Users may also use their own language (e.g
 | Now | `core/session.md` | every `save` |
 | Promises | `core/reminders.md` | the user asks for a reminder, or one is done |
 | Failures | `core/post-mortems.md` | the user approves a post-mortem; append-only; looked up on demand, not read at wake up |
+| Wake-up cache | `core/digest.md` | rebuilt when any source is rewritten (`save`, `remember`, reminder add/done, `compact`, `reflect`), or found stale at wake up |
 | Project work (state, plan, decisions, handoff log) | `<project>/.everkeep/` (in the **project** folder, not here) | every `save` by any agent, with or without {{AI_NAME}} |
 | Plans (projects without `.everkeep/`) | `plans/<folder-name>.md` | a plan is copied, or a task is done; finished plans move to `plans/archive/` |
 | Projects | `projects/<folder-name>.md` | personal context; progress only for projects without `.everkeep/` |
@@ -79,7 +92,7 @@ Several agents may use the same memory, even at the same time.
 
 1. **Re-read before writing.** Another agent may have changed the file since you last read it.
 2. **The diary is append-only.** Never edit or delete old entries. Every new entry is tagged with the time and agent, e.g. `### 14:05 [opencode]`.
-3. **`core/` changes only on the user's instruction** (`save`, `remember`, `compact memory`).
+3. **`core/` changes only on the user's instruction** (`save`, `remember`, `compact memory`). Exception: `core/digest.md` is a cache — rebuilt without asking whenever a source changes or a wake-up finds it stale.
 4. **No secrets.** Never store API keys, passwords, tokens or card data.
 5. **Absolute dates, from the system.** Write `2026-11-20`, not "yesterday". Never guess the date or time. On Windows use PowerShell `Get-Date -Format 'yyyy-MM-dd HH:mm zzz'` (the system clock is already in the user's local zone); on Linux/macOS use `date '+%Y-%m-%d %H:%M %z'`. Don't set `TZ=...` for `date` in Git Bash: without time zone data it silently returns UTC. Check that the offset matches `core/user.md` → Time zone.
 6. **Git:** if the memory root is a git repo, follow `skills/git.md` after every save.
