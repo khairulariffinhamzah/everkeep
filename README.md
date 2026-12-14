@@ -40,6 +40,8 @@ the order form is done, the WhatsApp button is next. Carry on?
 2. Open that folder in your coding agent and type: **`setup`**
 3. Answer a few questions. Then open a new session in any connected agent, from any folder, and type your AI's name.
 
+Full step-by-step guide: [GUIDE.md](GUIDE.md).
+
 > ⚠️ **Your memory is private.** If you cloned this template, never push your memory to a public repo. Setup helps you switch to your own **private** repo.
 
 ## Daily commands
@@ -127,6 +129,7 @@ EVERKEEP.md              entry point: wake-up, commands, shared-brain rules
 AGENTS.md / CLAUDE.md    instructions when an agent opens this memory folder
 SETUP.md                 setup wizard (run by the agent)
 UPDATE.md                update guide (`update everkeep`), CHANGELOG.md: what's new
+GUIDE.md                 user guide: setup, a typical day, projects, troubleshooting
 LICENSE                  MIT
 core/
   identity.md            who the AI is
