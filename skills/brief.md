@@ -1,7 +1,7 @@
 # Skill: brief
 
 **Triggered by:** `brief`, `session brief`, `skip brief` (Malay `ringkasan`, `brief aku`, `skip brief`); and the greeting step at wake up
-**Reads:** `core/session.md`, `core/reminders.md`, `core/user.md` (Memory upkeep), `projects/*.md` (Status and Updated lines only), `plans/<folder-name>.md` (counts only)   **Writes:** nothing
+**Reads:** `core/session.md`, `core/reminders.md`, `core/user.md` (Memory upkeep), `projects/*.md` (Status and Updated lines only), `<project>/.everkeep/state.md`, the plan file (counts only)   **Writes:** nothing
 
 The brief is the short "where are we" that the companion gives when it wakes up (`EVERKEEP.md` → Wake up, step 6), and again whenever the user types `brief`. It only **reports**. It never changes a file, starts work or marks anything done.
 
@@ -9,9 +9,9 @@ The brief is the short "where are we" that the companion gives when it wakes up 
 Build it from what the wake-up reads already loaded. Use only the lines that have something to say; leave out the rest, and say nothing about empty parts. **At most 8 lines.**
 
 ```
-Last session: <1–2 lines from "Where we left off" in core/session.md>
+Last session: <1–2 lines: .everkeep/state.md (Now, Next, who saved it) if the folder has one, else "Where we left off" in core/session.md>
 Active: <project> · <status> · <focus in a few words>
-Plan: N of M done, next: <task>            (only if projects/<name>.md has an "Active plan:" line)
+Plan: N of M done, next: <task>            (only if there is an active plan, see work-plan.md)
 Reminders: <overdue / due today / due in 3 days, max 3 lines>   (skills/remind.md)
 Idle: <project> — N days since its last update   (max 3, see below)
 Upkeep: N days since the last reflect, want one now?    (only when more than 7 days; ask once per session)
@@ -19,8 +19,8 @@ Upkeep: N days since the last reflect, want one now?    (only when more than 7 d
 
 ## Steps
 1. Get the real date from the system (time zone in `core/user.md`, `EVERKEEP.md` rule 5).
-2. **Last session / Active:** from `core/session.md` (`Active project`, `Focus`, "Where we left off"). Shorten; don't paste.
-3. **Plan:** if the matching `projects/<folder-name>.md` has an `Active plan:` line, count `[x]` and `[ ]` in the plan file and name the first `[ ]` (`work-plan.md`). Count only; don't print the file.
+2. **Last session / Active:** if the working folder has `.everkeep/state.md`, use its Now and Next and its `Updated` line, which names the agent that saved last (another harness may have worked here since {{AI_NAME}} was last called: say so, e.g. "last saved by [codex] yesterday"). Otherwise use `core/session.md` (`Active project`, `Focus`, "Where we left off"). Shorten; don't paste.
+3. **Plan:** if there is an active plan (`.everkeep/plan.md` with tasks, or an `Active plan:` line in `projects/<folder-name>.md`), count `[x]` and `[ ]` in the plan file and name the first `[ ]` (`work-plan.md`). Count only; don't print the file.
 4. **Reminders:** as `remind.md` says.
 5. **Idle projects:** for every `projects/*.md` except `_template.md`, read the `Status` and `Updated` lines. Skip a project whose status is `paused`, `live` or `done`. Compute the days since `Updated` (the date part only).
    - 14 to 29 days: `idle`. 30 days or more: `stale`.

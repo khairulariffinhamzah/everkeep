@@ -9,9 +9,9 @@
    - **Still active:** keep it.
    - **Done / old but historically useful:** move it to today's diary as a `[compact]` entry, then remove it from the original file.
    - **Lasting facts about the user** that strayed into `session.md`: move them to `user.md`.
-   - **Project details:** move them to `projects/<name>.md`.
+   - **Project details:** move them to the project's `.everkeep/state.md` (work) or `projects/<name>.md` (personal, or a project without `.everkeep/`).
    - **Session logs in `user.md`** (e.g. "Session 5: ..."): boil them down to lasting traits/preferences, and move the story to the diary.
-   - **Another project's context in `session.md`:** move it to `projects/<name>.md`.
+   - **Another project's context in `session.md`:** move it to that project's `.everkeep/state.md` if it has one (work only), otherwise to `projects/<name>.md`.
    - **Duplicates or no longer true:** remove.
 3. Show the user a summary of the changes **before** writing, e.g. "Move 40 lines to the diary, remove 12 duplicates". Wait for the user to agree.
 4. Write the changes, then run `git.md` if git is used.

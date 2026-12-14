@@ -44,6 +44,18 @@ Read from Google's migration guide (Dec 2026); **not tested here yet**. Check ag
 - **Install:** Windows `irm https://antigravity.google/cli/install.ps1 | iex`; Linux/macOS `curl -fsSL https://antigravity.google/cli/install.sh | bash`. WSL is not documented.
 - Use the check in the section above (list the loaded files, home folder, and whether it can read `EVERKEEP.md`) before assuming it behaves like the desktop app.
 
+## Project work memory across agents
+
+Calling the companion is not needed for agents to share **project work**. `init project` puts a `.everkeep/` folder (state, plan, decisions, handoff log) in the project and a short `everkeep:work` block in its `AGENTS.md`. Any agent that reads `AGENTS.md` (Codex, OpenCode, Cursor, Antigravity, Pi and others; Claude Code through `CLAUDE.md` → `@AGENTS.md`; Gemini CLI through `GEMINI.md` → `@AGENTS.md`) then:
+1. reads `.everkeep/state.md` and `.everkeep/plan.md` when a session starts;
+2. on `save`, rewrites `state.md`, ticks `plan.md`, and appends to `decisions.md` and `log.md` tagged with its own name (`[codex]`, `[opencode]`, ...).
+
+So work saved in Claude Code is picked up by OpenCode, Codex or Pi in the same folder, and back. The connector block adds the same rule globally, as a fallback for projects whose `AGENTS.md` lacks the block. Each harness's own memory (Claude Code's auto memory and plan folder, Codex memories, and so on) keeps working but is private to that harness: the block tells agents to keep project state in `.everkeep/` instead.
+
+Whether `.everkeep/` is committed depends on the project repo: private or local → committed (the state travels with the code); public → ignored; team repo → plan and decisions committed, state and log ignored. Details: `skills/init-project.md`.
+
+> Check which file your agent actually reads before relying on this (the list above changes often). After updating the connector block, run `setup` → "Another computer" (step 4 only) on each computer so the installed blocks get the new line.
+
 ## Claude: which files are read
 
 ### Claude Code (CLI, IDE, Code tab in Claude Desktop)

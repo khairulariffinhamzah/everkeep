@@ -64,7 +64,7 @@ the order form is done, the WhatsApp button is next. Carry on?
 | `compact memory` | Trims memory that has grown too long |
 | `new skill` | Creates your own skill |
 | `commit memory` / `push memory` | Keeps memory history in git |
-| `init project` | Sets up `AGENTS.md` + `CLAUDE.md` in a project so every agent reads the same rules |
+| `init project` | Sets up `AGENTS.md` + `CLAUDE.md` and a shared work memory (`.everkeep/`) in a project, so every agent reads the same rules and resumes the same work |
 
 Commands in other languages are understood too (e.g. Malay `simpan`, `tolong ingat`), but the English phrases above are the standard.
 
@@ -82,10 +82,15 @@ Your AI also offers to `save` when you say goodbye, switch projects or finish a 
 | Kind of information | Where it lives |
 |---|---|
 | Project rules everyone and every AI should follow (stack, build/test commands, code style) | `AGENTS.md` **inside the project** (shared, committed) |
-| Progress, decisions and why, open tasks, pitfalls | `projects/<folder>.md` in Everkeep (private) |
+| Work state, plan, technical decisions, handoff log | `.everkeep/` **inside the project** (committed if the repo is private, ignored if public) |
+| Personal context about a project | `projects/<folder>.md` in Everkeep (private) |
 | Facts about you | `core/user.md` |
 
 Each fact lives in one place. `init project` creates `AGENTS.md` plus a `CLAUDE.md` that only contains `@AGENTS.md`, so Claude Code reads the same rules as other agents.
+
+### Switching agents mid-project
+
+You don't have to call your companion for agents to share project work. Save in Claude Code, open the same folder in OpenCode, Codex or Pi, and it carries on from `.everkeep/state.md`, because the project's `AGENTS.md` tells every agent to read it and save there. Your companion adds the personal layer (who you are, reminders, diary) when you call it. Details: `connectors/README.md` → *Project work memory across agents*.
 
 ## Supported agents
 
@@ -115,7 +120,8 @@ core/
   identity.md            who the AI is
   user.md                who you are and how you work
   session.md             working memory: where you stopped (one active project)
-projects/                one file per project, matched by folder name
+projects/                personal notes per project, matched by folder name
+                         (work state lives in each project's own .everkeep/)
 diary/                   daily diary, append-only (archive/ for past months)
 skills/                  plain-markdown skills any agent can follow
 plugins/everkeep-skills/ auto-trigger wrappers for Claude Code (optional)

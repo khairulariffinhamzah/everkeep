@@ -55,9 +55,13 @@ Aider / ... ─┘
 | `compact memory` | Padatkan memori yang terlalu panjang |
 | `new skill` | Cipta kemahiran sendiri |
 | `commit memory` / `push memory` | Simpan sejarah memori dalam git |
-| `init project` | Sediakan `AGENTS.md` + `CLAUDE.md` dalam projek, supaya semua agent baca peraturan yang sama |
+| `init project` | Sediakan `AGENTS.md` + `CLAUDE.md` dan memori kerja bersama (`.everkeep/`) dalam projek, supaya semua agent baca peraturan yang sama dan sambung kerja yang sama |
 
 Arahan dalam bahasa lain pun difahami (cth. `simpan`, `tolong ingat`), tapi frasa English di atas ialah standard.
+
+## Tukar agent di tengah projek
+
+Anda tak perlu panggil pendamping untuk agent berkongsi kerja projek. `save` dalam Claude Code, kemudian buka folder yang sama dalam OpenCode, Codex atau Pi, dan agent itu sambung dari `.everkeep/state.md`, sebab `AGENTS.md` projek menyuruh setiap agent membacanya dan menyimpan di situ. `.everkeep/` di-commit kalau repo private, dan diabaikan kalau repo awam. Pendamping menambah lapisan peribadi (siapa anda, peringatan, diari) bila dipanggil. Butiran: `connectors/README.md` → *Project work memory across agents*.
 
 ## Struktur
 
@@ -70,7 +74,8 @@ core/
   identity.md           siapa AI ini
   user.md               siapa anda dan cara anda bekerja
   session.md            memori kerja: di mana kita berhenti
-projects/               satu fail untuk setiap projek (dipadankan dengan nama folder)
+projects/               nota peribadi setiap projek (dipadankan dengan nama folder)
+                        (state kerja disimpan dalam .everkeep/ dalam projek itu sendiri)
 diary/                  diari harian, hanya boleh ditambah (archive/ untuk bulan lepas)
 skills/                 kemahiran dalam markdown biasa, boleh diikut oleh semua agent
 plugins/everkeep-skills/ pembalut auto-cetus untuk Claude Code (pilihan)
