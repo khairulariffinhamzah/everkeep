@@ -81,6 +81,20 @@ Save in Claude Code, open the same folder in OpenCode, Antigravity, Codex or Pi,
 
 Saving never commits the project. Commit when you choose to.
 
+### Using an agent that isn't listed
+
+Everkeep is plain markdown, so most coding agents can use it, including ones not listed in the README.
+
+**Project work** usually needs nothing extra. If the agent reads `AGENTS.md` in the project folder (most do), it follows the work-memory block that `init project` added: it reads `.everkeep/state.md` and saves there.
+
+**Calling your companion** needs the agent connected once:
+
+1. **Find its global instructions file.** Look in the agent's docs for "global rules", "global instructions" or a "Custom Instructions" / "System Prompt" box. If you're not sure, ask the agent: "list the instruction files you loaded, and your home folder". Don't guess: some agents ignore files that look right.
+2. **Add the two blocks** from `connectors/CONNECTOR.md`: the companion block and the `everkeep:work-global` block, with your AI's name and the memory path filled in. The easiest way: in an agent that is already connected, call Mira and say "connect Everkeep to <agent>; its global file is <path>". Mira fills in the blocks, shows the diff and backs up the file before writing. For an agent with only a settings box, paste the filled-in text yourself.
+3. **If the agent can only read its working folder**, allow the memory folder in its settings or with its flag (for example Gemini CLI's `--include-directories`).
+4. **If the agent runs inside WSL**, put the blocks in the Linux home folder (`/home/<user>`), and write the memory path as `/mnt/c/...`.
+5. **Test** in a new session, from an empty folder: type `Mira`. It passes if the agent reads `EVERKEEP.md`, greets you with a short brief, and the memory has no new changes (`git status` in the memory folder).
+
 ## 5. Remembering things
 
 | Type | What happens |

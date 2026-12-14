@@ -81,6 +81,20 @@ Save dalam Claude Code, buka folder yang sama dalam OpenCode, Antigravity, Codex
 
 Save tidak pernah commit projek. Commit bila anda sendiri mahu.
 
+### Guna agent yang tiada dalam senarai
+
+Everkeep hanya markdown biasa, jadi kebanyakan coding agent boleh menggunakannya, termasuk yang tiada dalam README.
+
+**Kerja projek** biasanya tidak perlu apa-apa tambahan. Jika agent itu membaca `AGENTS.md` dalam folder projek (kebanyakannya begitu), ia mengikut blok work memory yang ditambah oleh `init project`: ia membaca `.everkeep/state.md` dan menyimpan di situ.
+
+**Memanggil pendamping** memerlukan agent itu disambung sekali:
+
+1. **Cari fail arahan globalnya.** Lihat dokumentasi agent itu untuk "global rules", "global instructions" atau kotak "Custom Instructions" / "System Prompt". Jika tidak pasti, tanya agent itu: "senaraikan fail arahan yang anda muatkan, dan folder home anda". Jangan teka: sesetengah agent mengabaikan fail yang nampak betul.
+2. **Tambah dua blok** dari `connectors/CONNECTOR.md`: blok pendamping dan blok `everkeep:work-global`, dengan nama AI dan laluan memori anda diisi. Cara paling mudah: dalam agent yang sudah disambung, panggil Mira dan katakan "sambung Everkeep ke <agent>; fail globalnya ialah <laluan>". Mira mengisi blok, menunjukkan diff dan membuat sandaran fail sebelum menulis. Untuk agent yang hanya ada kotak tetapan, tampal teks yang sudah diisi sendiri.
+3. **Jika agent hanya boleh membaca folder kerjanya**, benarkan folder memori dalam tetapannya atau dengan benderanya (contohnya `--include-directories` dalam Gemini CLI).
+4. **Jika agent berjalan dalam WSL**, letakkan blok dalam folder home Linux (`/home/<user>`), dan tulis laluan memori sebagai `/mnt/c/...`.
+5. **Uji** dalam sesi baru, dari folder kosong: taip `Mira`. Lulus jika agent membaca `EVERKEEP.md`, menyapa anda dengan brief ringkas, dan memori tiada perubahan baru (`git status` dalam folder memori).
+
 ## 5. Mengingat sesuatu
 
 | Taip | Hasil |
