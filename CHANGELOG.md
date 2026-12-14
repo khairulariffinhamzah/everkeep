@@ -9,9 +9,12 @@ Newest first. Each entry gives the template commit range it covers (`after..last
 - `SETUP.md` Step 6 records the template commit in the `SETUP DONE` line, so later updates know where you started.
 - `memory check` warns when that record is missing.
 - This `CHANGELOG.md`.
+- Antigravity CLI (`agy`): the connector now goes in `~/.gemini/config/AGENTS.md`, its global rules file (tested: wake-up and project work memory). `agy` does not read `~/.gemini/GEMINI.md` or skills in `~/.agents/skills/`. See `connectors/README.md`.
+- `SETUP.md` Step 6 points new users to `init project`.
 
 **After updating**
-- Nothing extra. The update itself writes the template record into `SETUP.md`.
+- The update itself writes the template record into `SETUP.md`.
+- If you use the Antigravity CLI (`agy`): add the companion block and the `everkeep:work-global` block from `connectors/CONNECTOR.md` to `~/.gemini/config/AGENTS.md` in the home folder it uses (`SETUP.md` Step 4, "Connect the agents"). Show the diff first.
 
 ## 2026-12-14: project work memory (`5c7372d..4a49dec`)
 
@@ -22,7 +25,7 @@ Newest first. Each entry gives the template commit range it covers (`after..last
 - `memory check` looks at the working project's `.everkeep/` too.
 
 **After updating**
-- Run `SETUP.md` "Another computer" step 4 in each agent you use, to add the `everkeep:work-global` block (show the diff first).
+- Run `SETUP.md` Step 4 ("Connect the agents") for each agent you use, to add the `everkeep:work-global` block (show the diff first).
 - Type `init project` once in each project you work on, to add the `AGENTS.md` block and `.everkeep/`.
 
 ## 2026-11-24 to 2026-12-06: first releases (`..5c7372d`)

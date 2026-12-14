@@ -511,7 +511,7 @@ def after_update(results, tpl, global_base):
     conn = by_path.get("connectors/CONNECTOR.md")
     if conn and (conn["status"] == "added" or conn.get("_base_text") != conn.get("_theirs")):
         todo.append("connectors/CONNECTOR.md changed: refresh the connector blocks in each agent's global "
-                    "instructions file (SETUP.md, 'Another computer' step 4; show the diff first).")
+                    "instructions file (SETUP.md Step 4, 'Connect the agents'; show the diff first).")
     changed = [e["path"] for e in results if e["status"] in ("clean-merge", "added")]
     if any(p.startswith("extras/statusline/") for p in changed):
         todo.append("The status line changed: offer to reinstall it (python extras/statusline/install.py).")

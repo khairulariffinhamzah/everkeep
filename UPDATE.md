@@ -54,7 +54,7 @@ If git is used, run `skills/git.md` with the message `memory: update everkeep to
 
 ### Step 8: After the update
 Do what the report's "After the update" list and the CHANGELOG's "After updating" say, each only after a yes:
-- `connectors/CONNECTOR.md` changed: run `SETUP.md` "Another computer" step 4 for each agent the user uses. Show the diff of each block before writing it; back up the file first.
+- `connectors/CONNECTOR.md` changed: run `SETUP.md` Step 4 ("Connect the agents") for each agent the user uses. Show the diff of each block before writing it; back up the file first.
 - Status line or plugin changed: offer to reinstall them (`SETUP.md` Step 4, items 4 and 5).
 - New or changed personal templates (for example a missing `core/reminders.md`): show the template version and copy or merge only what the user approves.
 - `init project` in each project, if the CHANGELOG asks for it.
