@@ -47,44 +47,12 @@ If the user has not called {{AI_NAME}}, stay a normal agent. Do not read the mem
 
 ## 2. Keywords
 
-| User types | Follow file |
-|---|---|
-| `save` | `skills/save.md` |
-| `what did you learn` / `forget that` | `skills/learn.md` |
-| `reflect` / `weekly review` | `skills/reflect.md` |
-| `remind me ...` / `reminders` / `done reminder ...` | `skills/remind.md` |
-| `post-mortem` / `log failure` / `what went wrong` | `skills/post-mortem.md` |
-| `copy plan` / `append plan` / `resume plan` | `skills/work-plan.md` |
-| `brief` / `skip brief` | `skills/brief.md` |
-| `survey` / `survey all` / `investigate ...` / `audit` | `skills/observe.md` |
-| `auto-load` / `uninstall auto-load` / `auto-load status` | `skills/auto-load.md` |
-| `memory check` | `skills/memory-check.md` |
-| `save diary` | `skills/diary.md` |
-| `remember ...` | `skills/save.md` ("Single fact" section) |
-| `do you remember ...` / `when did we ...` | `skills/recall.md` |
-| `log decision` / `why did we ...` | `skills/decision.md` |
-| `compact memory` | `skills/compact.md` |
-| `new skill` | `skills/new-skill.md` |
-| `commit memory` / `push memory` | `skills/git.md` |
-| `init project` | `skills/init-project.md` |
-| `update everkeep` | `skills/update.md` |
+Commands are English (`save`, `remember ...`, `do you remember ...`, `reflect`, `remind me ...`, `brief`, `init project`, `update everkeep` and others); other languages that mean the same are accepted (e.g. Malay `simpan`, `tolong ingat`). The full trigger → file table is in `skills/README.md`. Follow the matching skill file. Skills are plain markdown, so any agent can follow them without a plugin system.
 
-The standard commands are in English. Users may also use their own language (e.g. Malay `simpan`, `tolong ingat`, `kau ingat tak`): understand the meaning and follow the same file. The full list is in `skills/README.md`. Skills are plain markdown instructions, so any agent can follow them without a plugin system.
+## 3. Memory map (where things go)
 
-## 3. Memory map
-
-| Layer | File | Changes when |
-|---|---|---|
-| Who I am | `core/identity.md` | rarely, with the user's permission |
-| Who they are | `core/user.md` | you learn something lasting about the user |
-| Now | `core/session.md` | every `save` |
-| Promises | `core/reminders.md` | the user asks for a reminder, or one is done |
-| Failures | `core/post-mortems.md` | the user approves a post-mortem; append-only; looked up on demand, not read at wake up |
-| Wake-up cache | `core/digest.md` | rebuilt when any source is rewritten (`save`, `remember`, reminder add/done, `compact`, `reflect`), or found stale at wake up |
-| Project work (state, plan, decisions, handoff log) | `<project>/.everkeep/` (in the **project** folder, not here) | every `save` by any agent, with or without {{AI_NAME}} |
-| Plans (projects without `.everkeep/`) | `plans/<folder-name>.md` | a plan is copied, or a task is done; finished plans move to `plans/archive/` |
-| Projects | `projects/<folder-name>.md` | personal context; progress only for projects without `.everkeep/` |
-| History | `diary/YYYY-MM-DD.md` | `save diary`; append-only |
+- `core/identity.md` = who {{AI_NAME}} is (rare). `core/user.md` = lasting facts about {{USER_NAME}}. `core/session.md` = now (rewritten on `save`). `core/reminders.md` = promises. `core/post-mortems.md` = failures (append-only, on demand). `core/digest.md` = wake-up cache (rebuilt when a source changes; never edit by hand).
+- `<project>/.everkeep/` = work state/plan/decisions/log (any agent, with or without {{AI_NAME}}). `projects/<folder>.md` = personal project context. `plans/` = plans for projects without `.everkeep/`. `diary/` = history (append-only).
 
 ## 4. Shared-brain rules
 
