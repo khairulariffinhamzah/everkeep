@@ -1,6 +1,10 @@
 # Connectors: where to put the `CONNECTOR.md` text for each agent
 
-Each agent has its own global instructions file. Append the block in `CONNECTOR.md` to the end of that file. Never overwrite existing content.
+Each agent has its own global instructions file. Append the blocks in `CONNECTOR.md` to the end of that file. Never overwrite existing content.
+
+`CONNECTOR.md` holds **two** blocks:
+- `everkeep:start` … `everkeep:end`: wakes **this** companion by name. One per companion; a file can hold several (for example two companions on one computer).
+- `everkeep:work-global:start` … `end`: the project work memory rules (`.everkeep/`) for every agent, called or not. The same for every companion and with no placeholders, so it goes in **once per file**.
 
 > ⚠️ **Paths change.** Agents move these files between versions. Rows marked ✅ were tested in November 2026; check the others against the agent's current docs.
 
@@ -14,6 +18,7 @@ Each agent has its own global instructions file. Append the block in `CONNECTOR.
 | Antigravity | a **skill** `~/.agents/skills/<ai-name>/SKILL.md` (see "Antigravity" below); `~/.gemini/GEMINI.md` (Global Rules) on versions that still read it | ✅ wake-up tested via the skill (Dec 2026). `GEMINI.md` worked in Nov 2026 but was **not read** by a later setup |
 | Gemini CLI | `~/.gemini/GEMINI.md`, same file as Antigravity | ⚠️ **being replaced by Antigravity CLI** (free and Google One accounts were moved on 2026-06-18, per its docs); free accounts were also rejected earlier ("IneligibleTierError", Nov 2026): use Antigravity |
 | Codex CLI | `~/.codex/AGENTS.md` | ⏳ to be tested |
+| PiG (Pi-based) | `~/.pig/agent/AGENTS.md` (PiG never reads `~/.pi`) | ✅ work-global block and project `AGENTS.md` tested (Dec 2026); wake-up not tested |
 | Cline | Global Rules folder (in Cline's settings) | ⏳ to be tested |
 | Roo Code / Kilo Code | `~/.roo/rules/` / `~/.kilocode/rules/` | ⏳ to be tested |
 | Aider | `~/.aider.conf.yml` → `read: [<memory root>/connectors/CONNECTOR.md]` (a filled-in copy) | ⏳ to be tested |
@@ -50,11 +55,11 @@ Calling the companion is not needed for agents to share **project work**. `init 
 1. reads `.everkeep/state.md` and `.everkeep/plan.md` when a session starts;
 2. on `save`, rewrites `state.md`, ticks `plan.md`, and appends to `decisions.md` and `log.md` tagged with its own name (`[codex]`, `[opencode]`, ...).
 
-So work saved in Claude Code is picked up by OpenCode, Codex or Pi in the same folder, and back. The connector block adds the same rule globally, as a fallback for projects whose `AGENTS.md` lacks the block. Each harness's own memory (Claude Code's auto memory and plan folder, Codex memories, and so on) keeps working but is private to that harness: the block tells agents to keep project state in `.everkeep/` instead.
+So work saved in Claude Code is picked up by OpenCode, Codex or Pi in the same folder, and back. The `everkeep:work-global` block in `CONNECTOR.md` puts the same rules in each agent's global file, as a fallback for projects whose `AGENTS.md` lacks the block. It is self-contained (it doesn't point at any memory's `skills/`), so it works whichever companion is installed, and it is added once per file. Tested in Dec 2026: with only the global block, Claude Code, OpenCode and PiG saved to `.everkeep/` in the right format without committing; without it, an agent that found `.everkeep/` by itself wrote its own log format and tried to commit. Each harness's own memory (Claude Code's auto memory and plan folder, Codex memories, and so on) keeps working but is private to that harness: the block tells agents to keep project state in `.everkeep/` instead.
 
 Whether `.everkeep/` is committed depends on the project repo: private or local → committed (the state travels with the code); public → ignored; team repo → plan and decisions committed, state and log ignored. Details: `skills/init-project.md`.
 
-> Check which file your agent actually reads before relying on this (the list above changes often). After updating the connector block, run `setup` → "Another computer" (step 4 only) on each computer so the installed blocks get the new line.
+> Check which file your agent actually reads before relying on this (the list above changes often). Setups made before Dec 2026 don't have the work-global block: run `setup` → "Another computer" (step 4 only) on each computer to add it.
 
 ## Claude: which files are read
 

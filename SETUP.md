@@ -54,9 +54,10 @@ Create `diary/YYYY-MM-DD.md` with the first entry. Date and time come from the s
    - If its global instructions file exists, **make a backup** (`<file>.bak-everkeep`).
    - Show the text that will be added, and wait for the user to agree.
    - **Append** the block from `connectors/CONNECTOR.md` to the end of the file, with `{{MEMORY_ROOT}}` replaced by this folder's path on this computer. Never overwrite existing content.
-   - If a `<!-- everkeep:start -->` block is already there, update only that block.
+   - If a `<!-- everkeep:start -->` block for **this** memory root is already there, update only that block. A block for another memory root belongs to another companion: leave it alone and add this one after it.
+   - `CONNECTOR.md` has a second block, `<!-- everkeep:work-global:start -->` (project work memory, the same for every companion, no placeholders). Add it **once per file**: if the file already has that marker (for example from another companion), replace only what is between its markers, and only if it differs. It never goes inside the companion block.
 3. For agents that only have a "Custom Instructions" box, give the user the text to paste themselves.
-   - **Antigravity:** ask whether it runs natively or inside WSL, and follow "Antigravity: if it doesn't know the name" in `connectors/README.md`. It may not read `~/.gemini/GEMINI.md`; if so, install the skill from `connectors/ANTIGRAVITY-SKILL.md` in the home folder it actually uses, with the path form it can read.
+   - **Antigravity:** ask whether it runs natively or inside WSL, and follow "Antigravity: if it doesn't know the name" in `connectors/README.md`. It may not read `~/.gemini/GEMINI.md`; if so, install the skill from `connectors/ANTIGRAVITY-SKILL.md` in the home folder it actually uses, with the path form it can read. The work-global block has no skill form: Antigravity still gets the project rules from each project's `AGENTS.md` block (`init project`).
 4. **Claude Code (optional):** offer to install the `everkeep-skills` plugin, the auto-trigger wrappers for the skills (see `plugins/everkeep-skills/README.md`).
 5. **Claude Code (optional):** offer the status line that shows the last `save`, session size and today's diary (see `extras/statusline/README.md`). Install with `python extras/statusline/install.py`. If the user already has another status line, ask before using `--force`.
 
