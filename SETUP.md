@@ -20,6 +20,8 @@ Run these steps one by one. Ask the user one question at a time, in the language
 
 ### Step 2: Fill in the placeholders
 
+Before changing any file, note the template commit if this folder is a git clone of the template: `git rev-parse --short HEAD`. Step 6 records it, so `update everkeep` later knows which version the memory started from. (Downloaded as a ZIP: skip this.)
+
 Replace the placeholders in **all** `.md` and `.json` files, except the `_dev/` folder. **Except `{{MEMORY_ROOT}}`:** leave it in the files in `connectors/` and fill it in only in the copy added to the agent's global instructions file or skill (Step 4). That way the memory folder can move to another computer without broken paths.
 
 | Placeholder | Value |
@@ -71,7 +73,7 @@ If yes, run `git init` and make the first commit. **If this folder was cloned fr
 Ask the user to open a new session in a connected agent, from a different folder, and type the AI's name.
 The test passes if the AI greets the user by name.
 
-Finally, add the line `SETUP DONE: YYYY-MM-DD` at the top of this file so setup never runs twice.
+Finally, add the line `SETUP DONE: YYYY-MM-DD (template <sha>)` at the top of this file, with the commit noted in Step 2, so setup never runs twice. Without a commit, write `SETUP DONE: YYYY-MM-DD`.
 
 ---
 
@@ -86,6 +88,8 @@ The user already has Everkeep memory and wants to use it on another computer:
    - Optional: the Claude Code status line and plugin.
 3. Follow `skills/git.md` → "Multiple devices": `git pull --rebase` before you start working, commit + push after `save`.
 4. Test: open a new session from another folder and call the AI's name.
+
+To bring an existing memory up to the latest template, type `update everkeep` (`UPDATE.md`). It never touches personal files.
 
 ## After setup
 

@@ -65,6 +65,7 @@ the order form is done, the WhatsApp button is next. Carry on?
 | `new skill` | Creates your own skill |
 | `commit memory` / `push memory` | Keeps memory history in git |
 | `init project` | Sets up `AGENTS.md` + `CLAUDE.md` and a shared work memory (`.everkeep/`) in a project, so every agent reads the same rules and resumes the same work |
+| `update everkeep` | Updates your memory to the latest template; personal files are never touched, your own edits are kept |
 
 Commands in other languages are understood too (e.g. Malay `simpan`, `tolong ingat`), but the English phrases above are the standard.
 
@@ -109,12 +110,23 @@ Small or cheap models may skip steps. If that happens, say: *"Mira, read EVERKEE
 
 Keep your memory in a **private** git repo. On the new computer, clone it and type `setup`: the agent sees setup is already done and only connects itself. Pull before you start, push after you `save`. Memory files contain no absolute paths, so the folder can live anywhere on each machine. Details: `SETUP.md` → *Another computer* and `skills/git.md` → *Multiple devices*.
 
+## Updating Everkeep
+
+The template keeps improving. To get the new skills and fixes into your memory, type **`update everkeep`** in any connected agent. It shows what will change first and waits for your yes. Your personal files (`core/`, `diary/`, `plans/`, `projects/`) are never touched, and your own edits to skills are kept. Where you and the template changed the same lines, it asks you. Details: `UPDATE.md`.
+
+**Memory set up before 2026-12-14?** It doesn't know `update everkeep` yet. Paste this sentence into your agent once:
+
+> Clone https://github.com/khairulariffinhamzah/everkeep.git into a temp folder outside my memory, then follow UPDATE.md from that clone to update my Everkeep memory.
+
+What's new in each release, and what to do after updating: [CHANGELOG.md](CHANGELOG.md).
+
 ## Structure
 
 ```
 EVERKEEP.md              entry point: wake-up, commands, shared-brain rules
 AGENTS.md / CLAUDE.md    instructions when an agent opens this memory folder
 SETUP.md                 setup wizard (run by the agent)
+UPDATE.md                update guide (`update everkeep`), CHANGELOG.md: what's new
 LICENSE                  MIT
 core/
   identity.md            who the AI is
@@ -127,6 +139,7 @@ skills/                  plain-markdown skills any agent can follow
 plugins/everkeep-skills/ auto-trigger wrappers for Claude Code (optional)
 connectors/              connector block + instruction-file locations per agent
 extras/statusline/       Claude Code status line: AI name, last save, session size (optional)
+extras/update/           update.py: the three-way merge behind `update everkeep`
 ```
 
 > **Note:** the protocol and skill files are in English. Your companion still talks to you in the language you choose during setup.

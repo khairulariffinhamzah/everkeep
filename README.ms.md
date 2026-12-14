@@ -56,6 +56,7 @@ Aider / ... ─┘
 | `new skill` | Cipta kemahiran sendiri |
 | `commit memory` / `push memory` | Simpan sejarah memori dalam git |
 | `init project` | Sediakan `AGENTS.md` + `CLAUDE.md` dan memori kerja bersama (`.everkeep/`) dalam projek, supaya semua agent baca peraturan yang sama dan sambung kerja yang sama |
+| `update everkeep` | Kemas kini memori ke templat terkini; fail peribadi tak disentuh, suntingan anda sendiri dikekalkan |
 
 Arahan dalam bahasa lain pun difahami (cth. `simpan`, `tolong ingat`), tapi frasa English di atas ialah standard.
 
@@ -63,12 +64,23 @@ Arahan dalam bahasa lain pun difahami (cth. `simpan`, `tolong ingat`), tapi fras
 
 Anda tak perlu panggil pendamping untuk agent berkongsi kerja projek. `save` dalam Claude Code, kemudian buka folder yang sama dalam OpenCode, Codex atau Pi, dan agent itu sambung dari `.everkeep/state.md`, sebab `AGENTS.md` projek menyuruh setiap agent membacanya dan menyimpan di situ. `.everkeep/` di-commit kalau repo private, dan diabaikan kalau repo awam. Pendamping menambah lapisan peribadi (siapa anda, peringatan, diari) bila dipanggil. Butiran: `connectors/README.md` → *Project work memory across agents*.
 
+## Kemas kini Everkeep
+
+Templat ini sentiasa diperbaiki. Untuk dapatkan skill dan pembaikan baru dalam memori anda, taip **`update everkeep`** (atau `kemas kini everkeep`) di mana-mana agent yang bersambung. Ia tunjuk dulu apa yang akan berubah, dan tunggu anda setuju. Fail peribadi anda (`core/`, `diary/`, `plans/`, `projects/`) tak disentuh langsung, dan suntingan anda sendiri pada skill dikekalkan. Kalau anda dan templat mengubah baris yang sama, ia akan tanya anda dulu. Butiran: `UPDATE.md`.
+
+**Memori disetup sebelum 2026-12-14?** Memori itu belum kenal `update everkeep`. Tampal ayat ini dalam agent anda sekali sahaja:
+
+> Clone https://github.com/khairulariffinhamzah/everkeep.git into a temp folder outside my memory, then follow UPDATE.md from that clone to update my Everkeep memory.
+
+Apa yang baru dalam setiap keluaran, dan apa perlu dibuat selepas kemas kini: [CHANGELOG.md](CHANGELOG.md).
+
 ## Struktur
 
 ```
 EVERKEEP.md             pintu masuk: bangun, kata kunci, peraturan otak berkongsi
 AGENTS.md / CLAUDE.md   arahan bila agent dibuka dalam folder memori ini
 SETUP.md                wizard persediaan (dijalankan oleh agent)
+UPDATE.md               panduan kemas kini (`update everkeep`), CHANGELOG.md: apa yang baru
 LICENSE                 MIT
 core/
   identity.md           siapa AI ini
@@ -81,6 +93,7 @@ skills/                 kemahiran dalam markdown biasa, boleh diikut oleh semua 
 plugins/everkeep-skills/ pembalut auto-cetus untuk Claude Code (pilihan)
 connectors/             blok sambungan + lokasi fail arahan untuk setiap agent
 extras/statusline/      status line Claude Code: nama AI, bila save, saiz sesi (pilihan)
+extras/update/          update.py: gabungan tiga hala di sebalik `update everkeep`
 ```
 
 ## Lesen

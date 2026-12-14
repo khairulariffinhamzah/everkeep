@@ -24,7 +24,8 @@ Run every command against the memory root (the folder that contains `EVERKEEP.md
 6. **Skills are wired in.** Every `skills/*.md` (except `README.md`) has a row in `skills/README.md`, and every skill with user-typed commands has a row in the Keywords table of `EVERKEEP.md`. Missing → `WARN`.
 7. **Connector blocks.** For each agent global instruction file you know about (see `core/user.md` → "Accounts & tools", or the project file for this memory), check that it holds the Everkeep block for **this** memory root, and that the path in it still exists on this computer. Read only that block. Never read or change another memory's block. Missing or wrong path → `WARN`, and point to `SETUP.md` ("Another computer"). Also check that each of these files has the `everkeep:work-global` block exactly once: missing → `WARN`, more than once → `WARN` (remove the extra copy after a yes).
 8. **Reminders.** `core/reminders.md` exists, and no reminder is overdue by more than 7 days without being mentioned → `WARN` with the count.
-9. **Project work memory** (only when the working folder is a project with `.everkeep/`; read-only, never edit the project):
+9. **Template record.** The first line of `SETUP.md` has `(template <sha>)` → `OK`. No record → `WARN`: "run `update everkeep` once; it records the template version so later updates are exact". Don't fetch the template here: this check needs no network.
+10. **Project work memory** (only when the working folder is a project with `.everkeep/`; read-only, never edit the project):
    - `AGENTS.md` (or `CLAUDE.md`) has the `everkeep:work` block, and `CLAUDE.md` imports `@AGENTS.md` → else `WARN` (offer `init project`).
    - Sharing in `.everkeep/state.md` against the project's remote: `commit` or `team` while the visibility check from `git.md` step 7 says **public** → `FAIL`; the `.gitignore` lines don't match the Sharing mode → `WARN`.
    - Run check 3 (secrets) on `.everkeep/`. Any hit → `FAIL`. Lines that look personal (health, money, family, other people's contact details) → `WARN` with `file:line` only: they belong in the companion memory.
@@ -37,9 +38,10 @@ Show a short table (check, result, one-line detail), then at most 3 suggested fi
 ## Don't
 - Don't fix, move or delete anything on your own.
 - Don't print secrets, tokens or the matched value, even when reporting a hit.
-- Don't read memories that are not this memory root (for example, another companion's folder). The working project's `.everkeep/` is the one exception, for check 9.
+- Don't read memories that are not this memory root (for example, another companion's folder). The working project's `.everkeep/` is the one exception, for check 10.
 - Don't push anything. This check only looks.
 
 ## Level History
+- 2026-12-14 v4: check 9, the template record in `SETUP.md` (for `update everkeep`) [claude-code]
 - 2026-12-14 v3: check 9, the working project's `.everkeep/` (block present, Sharing vs public remote, secrets, personal lines, sizes) [claude-code]
 - 2026-12-06 v2: placeholder-looking values (`sk-your...`, `REPLACE`) no longer count as secrets; a dry run on another memory gave false FAILs [claude-code]

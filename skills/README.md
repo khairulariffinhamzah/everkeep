@@ -16,10 +16,11 @@ Each skill is **one markdown file of steps**. Any agent can read and follow it w
 | `brief.md` | `brief`, `skip brief`; the greeting at every wake up | Short "where are we" (at most 8 lines): last session, active project, plan progress, due reminders, idle projects. Read-only |
 | `observe.md` | `survey`, `survey all`, `investigate <target>`, `audit` | Read-only inspection of the project in the working folder at three depths (overview, one area or bug, full audit). Never edits or runs code without a yes |
 | `auto-load.md` | `auto-load`, `uninstall auto-load`, `auto-load status` | Claude Code only: installs a `SessionStart` hook so the companion wakes by itself, in the memory folder only or in every session. Shows the exact settings change and waits for a yes; reversible |
-| `memory-check.md` | `memory check` | Read-only health check: placeholders, sizes, secrets, git remote, broken paths, wiring, connector blocks |
+| `memory-check.md` | `memory check` | Read-only health check: placeholders, sizes, secrets, git remote, broken paths, wiring, connector blocks, template record |
 | `compact.md` | `compact memory`, or `session.md` over 150 lines | Summarises and moves old details out |
 | `git.md` | after every save (if git is used), `commit memory`, `push memory` | Commits the memory |
 | `new-skill.md` | `new skill` | Creates a new skill file |
+| `update.md` | `update everkeep` | Updates the memory to the latest template (`UPDATE.md`): dry run first, three-way merge that keeps local edits, personal files never touched |
 | `init-project.md` | `init project` | Creates `AGENTS.md` + `CLAUDE.md` (`@AGENTS.md`) and the work memory `.everkeep/` in the project (committed or ignored by the repo's visibility), and the Everkeep project file |
 
 Commands in the user's own language are understood too (e.g. Malay `simpan`, `simpan diari`, `kau ingat tak`).

@@ -55,6 +55,7 @@ If the user has not called {{AI_NAME}}, stay a normal agent. Do not read the mem
 | `new skill` | `skills/new-skill.md` |
 | `commit memory` / `push memory` | `skills/git.md` |
 | `init project` | `skills/init-project.md` |
+| `update everkeep` | `skills/update.md` |
 
 The standard commands are in English. Users may also use their own language (e.g. Malay `simpan`, `tolong ingat`, `kau ingat tak`): understand the meaning and follow the same file. The full list is in `skills/README.md`. Skills are plain markdown instructions, so any agent can follow them without a plugin system.
 
