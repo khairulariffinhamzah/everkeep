@@ -65,7 +65,7 @@ For each `[ ]` task, in order:
 6. When everything is done: say "Plan complete: N tasks", move the file to the archive (in `.everkeep/`, leave a fresh `plan.md` that says `No active plan.`; old location: change the `projects/` line to `Plan done YYYY-MM-DD`), and offer `save`. If a task went badly wrong along the way, offer `post-mortem.md`.
 
 ## Wake up
-`EVERKEEP.md` → Wake up, step 4: if the project has an active plan (`.everkeep/plan.md` with tasks, or an `Active plan:` line in `projects/<folder-name>.md`), read it and add one line to the greeting: `Plan: N of M done, next: <task>`. Do not start executing without the user's go. Without the companion, the `AGENTS.md` block makes any agent read the plan at the start of a session in the same way.
+`EVERKEEP.md` → Wake up, step 5: if the project has an active plan (`.everkeep/plan.md` with tasks, or an `Active plan:` line in `projects/<folder-name>.md`), count the tasks and add one line to the greeting: `Plan: N of M done, next: <task>`. Do not start executing without the user's go. Without the companion, the `AGENTS.md` block makes any agent read the plan at the start of a session in the same way.
 
 ## Don't
 - Don't execute a plan the user has not approved, and don't change tasks silently. New or changed tasks are shown first.

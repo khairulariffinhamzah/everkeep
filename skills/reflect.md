@@ -1,6 +1,6 @@
 # Skill: reflect
 
-**Triggered by:** `reflect`, `weekly review`, `review memory` (Malay `refleksi`, `review minggu ni`); or when the user says yes to the wake-up offer (see `EVERKEEP.md` → Wake up, step 5)
+**Triggered by:** `reflect`, `weekly review`, `review memory` (Malay `refleksi`, `review minggu ni`); or when the user says yes to the wake-up offer (see `EVERKEEP.md` → Wake up, step 3)
 **Reads:** `diary/` (including `diary/archive/`), `core/user.md`, `projects/*`, `skills/*` (Level History)
 **Writes:** `core/user.md`, `projects/<name>.md`, `diary/archive/YYYY-MM/SUMMARY.md`, today's diary (append), and `skills/<name>.md` only through `new-skill.md`
 
