@@ -72,6 +72,7 @@ Work memory holds **work only**. Anything personal stays in the companion memory
    - **Start of session:** read `.everkeep/state.md` and `.everkeep/plan.md` if they exist, then carry on from "Next". If the user's request starts something new, say so and continue.
    - **On `save`** (or when the user says they're done, or a big task is finished, ask once first): re-read, then rewrite `state.md` (Now, Next, Blockers, Don't forget); tick finished tasks in `plan.md` as `[x] ... (done YYYY-MM-DD)`; append technical decisions to `decisions.md` as `- YYYY-MM-DD [agent] decision (reason: ...)`; append one entry to `log.md` as `### YYYY-MM-DD HH:MM [agent]` + 1–3 lines.
    - Get the date and time from the system clock (Windows: PowerShell `Get-Date -Format 'yyyy-MM-dd HH:mm zzz'`; others: `date '+%Y-%m-%d %H:%M %z'`). `[agent]` is your harness name, e.g. `[claude-code]`, `[opencode]`, `[codex]`, `[pi]`.
+   - Saving never runs `git commit`. Commit only when the user asks (or the plan says `Commit per task: yes`). **Sharing** in `state.md` only says whether git tracks `.everkeep/`; it is not an instruction to commit.
    - Work only: no secrets, no personal information, no chat transcripts. Project rules belong in this file, not in `.everkeep/`.
    - Keep project state here, not in your harness's private memory or plan folder.
    <!-- everkeep:work:end -->
