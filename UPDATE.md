@@ -43,11 +43,11 @@ Wait for the user's yes.
 Run the same command with `--apply`. It writes only clean merges and new files, keeps each file's line endings, and records the new template commit in the first line of `SETUP.md` (only when nothing was skipped or left in conflict).
 
 ### Step 6: Conflicts, one by one
-For each conflict, open the copy with markers from the report folder (outside the memory). Show the user both sides in plain words: "your version" and "the new template", plus what the template version they started from said. Ask which to keep, or write a combination they approve. Never pick the template side just to get past a conflict. Write the result to the memory file, with no conflict markers left. When all are done, run Step 5 again and list the files you resolved:
+For each conflict, open the copy with markers from the report folder (outside the memory). Show the user both sides in plain words: "your version" and "the new template", plus what the template version they started from said. Ask which to keep, or write a combination they approve. Never pick the template side just to get past a conflict. The copy with markers is the whole merged file: write all of it, resolved, over the memory file, with no conflict markers left. (If you edit only the conflicting part of the memory file instead, that is fine too: the script merges the template's other changes on top.) When all are done, run Step 5 again and list the files you resolved:
 ```
 python <temp>/everkeep-template/extras/update/update.py --memory "<memory root>" --apply --resolved <file> [<file> ...]
 ```
-(paths relative to the memory root, for example `skills/save.md`). The script accepts a file only if it has no conflict markers left, and then writes the template record.
+(paths relative to the memory root, for example `skills/save.md`). The script accepts a file only if it has no conflict markers left (uncommitted is fine; it backs the file up first), and then writes the template record.
 
 ### Step 7: Commit
 If git is used, run `skills/git.md` with the message `memory: update everkeep to <template sha> [agent-name]`. Don't push unless the user asks.

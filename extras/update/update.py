@@ -315,20 +315,30 @@ def untracked_existing(memory, paths):
     return [p for p in existing if p not in tracked]
 
 
+def rel_path(memory, arg):
+    """A --resolved argument as a path relative to the memory root, with forward slashes."""
+    rel = arg
+    if os.path.isabs(arg):
+        rel = os.path.relpath(os.path.abspath(arg), memory)
+    rel = rel.replace("\\", "/")
+    while rel.startswith("./"):
+        rel = rel[2:]
+    return rel
+
+
 def resolve_marked(memory, results, paths):
-    """--resolved: accept conflicting files the user resolved by hand. Returns rejections."""
+    """--resolved: accept files the user resolved by hand. Returns rejections.
+    - Still a conflict: accepted when no marker lines are left, and kept as it is.
+    - No longer a conflict (the user's edit already matches the template there, so only
+      the template's other, non-conflicting changes are left): accepted too; a clean merge
+      of those changes is still written on top of the user's file.
+    - Marker lines left: rejected, and the file is never written."""
     by_path = {e["path"]: e for e in results}
     rejected = []
-    for arg in paths:
-        rel = arg
-        if os.path.isabs(arg):
-            rel = os.path.relpath(os.path.abspath(arg), memory)
-        rel = rel.replace("\\", "/")
-        if rel.startswith("./"):
-            rel = rel[2:]
+    for rel in (rel_path(memory, a) for a in paths):
         e = by_path.get(rel)
-        if not e or e["status"] != "conflict":
-            rejected.append(f"{rel}: not a conflicting file in this update")
+        if not e or e["status"] not in ("conflict", "clean-merge", "local-only", "unchanged"):
+            rejected.append(f"{rel}: not a file this update merges")
             continue
         try:
             text = decode(read_bytes(os.path.join(memory, *rel.split("/"))))[0]
@@ -337,9 +347,18 @@ def resolve_marked(memory, results, paths):
             continue
         if MARKER_LINE.search(text):
             rejected.append(f"{rel}: still has conflict markers")
+            if e["status"] != "conflict":
+                e.update(status="conflict", note="still has conflict markers; not written")
+                e.pop("_new", None)
+                e.pop("_diff", None)
+                e["_conflict"] = text
             continue
-        e.update(status="resolved", note="resolved by hand; kept as it is")
-        e.pop("_conflict", None)
+        if e["status"] == "conflict":
+            e.update(status="resolved", note="resolved by hand; kept as it is")
+            e.pop("_conflict", None)
+        elif e["status"] == "clean-merge":
+            e["note"] = "; ".join(x for x in ("resolved by hand", e.get("note")) if x) + \
+                "; the template's remaining changes are merged on top"
     return rejected
 
 
@@ -518,6 +537,9 @@ def apply(memory, results, tpl, setup_line, values, dirty):
     # Back up every existing file git can't restore: no git repo, or a file that is not
     # tracked (for example a memory inside a parent repo that ignores it).
     unsafe = untracked_existing(memory, to_touch) if to_touch else []
+    # Uncommitted edits (--force, or a file named in --resolved) can't be restored by git either.
+    unsafe += [p for p in to_touch if dirty and p in dirty and p not in unsafe
+               and os.path.exists(os.path.join(memory, *p.split("/")))]
     if unsafe:
         stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
         backup = os.path.join(os.path.dirname(memory), os.path.basename(memory) + "-backup-" + stamp)
@@ -576,9 +598,13 @@ def main():
         if not setup_line:
             sys.exit("STOP: SETUP.md does not start with 'SETUP DONE'. Run setup first; nothing was changed.")
         dirty = dirty_files(memory)
+        # A file named in --resolved is uncommitted on purpose (the user just resolved it):
+        # never skip it for that. It gets a backup before it is written (see apply()).
+        resolved = set(rel_path(memory, a) for a in args.resolved)
         if dirty is not None:
             for e in results:
-                if e["status"] in ("clean-merge", "added") and e["path"] in dirty and not args.force:
+                if (e["status"] in ("clean-merge", "added") and e["path"] in dirty
+                        and e["path"] not in resolved and not args.force):
                     e["status"], e["note"] = "skipped-uncommitted", "commit it first, or use --force"
         rejected = resolve_marked(memory, results, args.resolved)
         report_dir = None
