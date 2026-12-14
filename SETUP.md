@@ -74,6 +74,7 @@ If yes, run `git init` and make the first commit. **If this folder was cloned fr
 
 Ask the user to open a new session in a connected agent, from a different folder, and type the AI's name.
 The test passes if the AI greets the user by name.
+Then tell the user the next step for each project they work on: open the project folder and type `init project`. It adds the project's `AGENTS.md` and a shared work memory (`.everkeep/`), so every agent resumes the same work there, with or without the companion.
 
 Finally, add the line `SETUP DONE: YYYY-MM-DD (template <sha>)` at the top of this file, with the commit noted in Step 2, so setup never runs twice. Without a commit, write `SETUP DONE: YYYY-MM-DD`.
 
