@@ -8,6 +8,7 @@ Newest first. Each entry gives the template commit range it covers (`after..last
 - Wake-up reads one small cache, `core/digest.md` (~40 lines), instead of the four `core/` files in full: a typical wake-up now reads ~4× less and makes fewer round trips (`EVERKEEP.md` → Wake up).
 - The digest rebuilds itself: every `save`, `remember`, reminder add/done, `compact` and `reflect` rewrites it; if it is missing or stale (older than `core/session.md`), the next wake-up rebuilds it. It is a cache — agents write it without asking.
 - Wake-up reads only the top 30 lines of the active project's `projects/<name>.md`, and never opens skill files (the reminder and brief rules are inline in `EVERKEEP.md`).
+- `EVERKEEP.md` is ~16% smaller: the Keywords and Memory map tables became short summaries; the full trigger → file table lives in `skills/README.md` (new skills are added there only).
 - Size caps keep memories lean: `core/user.md` ≤ 80 lines and `projects/*.md` ≤ 60 lines (older `##` sections move to `projects/archive/`, content is never deleted); `memory check` flags the new limits and a stale digest.
 
 **After updating**
