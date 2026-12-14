@@ -16,7 +16,7 @@ Each agent has its own global instructions file. Append the blocks in `CONNECTOR
 | Claude Desktop / claude.ai: **Chat** tab | Project instructions or personal preferences + a file system connector | ⚠️ limited, see below |
 | OpenCode | `~/.config/opencode/AGENTS.md` | ✅ tested (setup + wake-up, Nov 2026) |
 | Antigravity (desktop app) | a **skill** `~/.agents/skills/<ai-name>/SKILL.md` (see "Antigravity" below); `~/.gemini/GEMINI.md` (Global Rules) on versions that still read it | ✅ wake-up tested via the skill (Dec 2026, workspace inside the home folder). `GEMINI.md` worked in Nov 2026 but was **not read** by a later setup |
-| Antigravity CLI (`agy`) | `~/.gemini/config/AGENTS.md` (global rules, loaded in every session) | ✅ work-global block tested (agy 1.3.3, WSL, Dec 2026); companion wake-up ⏳ to be tested |
+| Antigravity CLI (`agy`) | `~/.gemini/config/AGENTS.md` (global rules, loaded in every session) | ✅ wake-up and work-global block tested (agy 1.3.3, WSL, Dec 2026) |
 | Gemini CLI | `~/.gemini/GEMINI.md`, same file as Antigravity | ⚠️ **being replaced by Antigravity CLI** (free and Google One accounts were moved on 2026-06-18, per its docs); free accounts were also rejected earlier ("IneligibleTierError", Nov 2026): use Antigravity |
 | Codex CLI | `~/.codex/AGENTS.md` | ⏳ to be tested |
 | PiG (Pi-based) | `~/.pig/agent/AGENTS.md` (PiG never reads `~/.pi`) | ✅ work-global block and project `AGENTS.md` tested (Dec 2026); wake-up not tested |
@@ -47,12 +47,12 @@ In the Antigravity CLI docs, `.agents/skills/` is a **workspace** folder, search
 Tested with agy 1.3.3 in WSL (Dec 2026), plus its built-in `agy-customizations` docs. Check against the current docs if your version is newer.
 
 - **Global root:** `~/.gemini/config/`. Global rules: `~/.gemini/config/AGENTS.md` or `GEMINI.md`, and `~/.gemini/config/rules/*.md`; they are loaded in every session. Global skills: `~/.gemini/config/skills/<name>/SKILL.md`. `~/.gemini/GEMINI.md` and `~/.agents/skills/` are **not** global paths for agy 1.3.3.
-- **Connector:** put the `everkeep:work-global` block from `CONNECTOR.md` in `~/.gemini/config/AGENTS.md` (create it if missing). Tested: with it, agy read `.everkeep/state.md`, and on `save` it rewrote `state.md`, ticked `plan.md` and appended a `[antigravity]` log entry, without committing. Without it, agy found `.everkeep/` by itself but had no save rules. The companion block can go in the same file; wake-up there is not tested yet (see "Folders outside the workspace" below).
+- **Connector:** put the `everkeep:work-global` block from `CONNECTOR.md` in `~/.gemini/config/AGENTS.md` (create it if missing). Tested: with it, agy read `.everkeep/state.md`, and on `save` it rewrote `state.md`, ticked `plan.md` and appended a `[antigravity]` log entry, without committing. Without it, agy found `.everkeep/` by itself but had no save rules. The companion block goes in the same file, above it, with the memory root in the path form agy can read (`/mnt/c/...` in WSL). Tested: typing the AI's name woke the companion; it read the memory root outside the workspace and gave the wake-up brief.
 - **Instructions:** project `AGENTS.md` / `GEMINI.md` work the same. Limits: 24 KB per rules file, about 20,000 tokens for all rules together.
 - **Skills:** workspace skills moved from `.gemini/skills/` to `.agents/skills/` (searched up to the repo root).
-- **Folders outside the workspace:** there is no `--include-directories` flag. Access is off by default (`allowNonWorkspaceAccess` in `~/.gemini/antigravity-cli/settings.json`). It is a global setting that opens every folder to every session, so don't turn it on only to reach the memory root. Whether agy lets the companion block read `EVERKEEP.md` outside the workspace without it is not tested yet.
+- **Folders outside the workspace:** there is no `--include-directories` flag. Access is off by default (`allowNonWorkspaceAccess` in `~/.gemini/antigravity-cli/settings.json`). It is a global setting that opens every folder to every session, so don't turn it on only to reach the memory root: in the test, agy read `EVERKEEP.md` and `core/` outside the workspace with it left off.
 - **Install:** Windows `irm https://antigravity.google/cli/install.ps1 | iex`; Linux/macOS `curl -fsSL https://antigravity.google/cli/install.sh | bash`. WSL is not documented.
-- Use the check in the section above (list the loaded files, home folder, and whether it can read `EVERKEEP.md`) before assuming it behaves like the desktop app.
+- If the name is still not known, use the check in the section above (list the loaded files, home folder, and whether it can read `EVERKEEP.md`).
 
 ## Project work memory across agents
 
