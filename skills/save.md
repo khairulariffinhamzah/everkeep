@@ -28,7 +28,7 @@ If the companion was **not** called, this file is not read: the agent follows th
 5. **Work memory**, if the working folder has `.everkeep/`:
    - `state.md`: **rewrite** (don't append) Now, Next, Blockers and Don't forget; update the `Updated` line with the time and agent name. Keep it under ~60 lines.
    - `plan.md`: tick finished tasks `[x] ... (done YYYY-MM-DD)`; new tasks only if the user approved them (`work-plan.md`).
-   - `decisions.md`: append `- YYYY-MM-DD [agent] decision (reason: ...)`.
+   - `decisions.md`: append `- YYYY-MM-DD [agent] decision (reason: ...)`, only when a real choice between alternatives was made. Most saves have none.
    - `log.md`: append `### YYYY-MM-DD HH:MM [agent]` and 1–3 lines on what was done.
    - If **Sharing** in `state.md` is `ignore`, also copy Now and Next (at most 6 lines) into the `Last state` section of `projects/<folder-name>.md`, so another computer can see where the work stopped through the Everkeep repo.
 

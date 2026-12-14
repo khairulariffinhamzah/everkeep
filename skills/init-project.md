@@ -70,7 +70,8 @@ Work memory holds **work only**. Anything personal stays in the companion memory
    ## Work memory (`.everkeep/`)
    This project keeps its working state in `.everkeep/`, shared by every coding agent. Follow this whether or not a companion was called.
    - **Start of session:** read `.everkeep/state.md` and `.everkeep/plan.md` if they exist, then carry on from "Next". If the user's request starts something new, say so and continue.
-   - **On `save`** (or when the user says they're done, or a big task is finished, ask once first): re-read, then rewrite `state.md` (Now, Next, Blockers, Don't forget); tick finished tasks in `plan.md` as `[x] ... (done YYYY-MM-DD)`; append technical decisions to `decisions.md` as `- YYYY-MM-DD [agent] decision (reason: ...)`; append one entry to `log.md` as `### YYYY-MM-DD HH:MM [agent]` + 1–3 lines.
+   - **On `save`** (or when the user says they're done, or a big task is finished, ask once first): re-read, then rewrite `state.md` (Now, Next, Blockers, Don't forget); tick finished tasks in `plan.md` as `[x] ... (done YYYY-MM-DD)`; append to `decisions.md` as `- YYYY-MM-DD [agent] decision (reason: ...)` only when a real choice between alternatives was made (most saves have none: then leave the file alone); append one entry to `log.md` as `### YYYY-MM-DD HH:MM [agent]` + 1–3 lines.
+   - If `state.md` or `log.md` is missing (e.g. a fresh clone of a team repo, where they are git-ignored), create it: `state.md` = `# Work state: <folder name>`, then `- **Updated:** <time> [agent]`, `- **Sharing:** commit | ignore | team` (`team` if `.gitignore` lists `.everkeep/state.md`, `ignore` if it lists `.everkeep/`, else `commit`), then the sections `## Now`, `## Next`, `## Blockers`, `## Don't forget`; `log.md` = `# Handoff log: <folder name>`.
    - Get the date and time from the system clock (Windows: PowerShell `Get-Date -Format 'yyyy-MM-dd HH:mm zzz'`; others: `date '+%Y-%m-%d %H:%M %z'`). `[agent]` is your harness name, e.g. `[claude-code]`, `[opencode]`, `[codex]`, `[pi]`.
    - Saving never runs `git commit`. Commit only when the user asks (or the plan says `Commit per task: yes`). **Sharing** in `state.md` only says whether git tracks `.everkeep/`; it is not an instruction to commit.
    - Work only: no secrets, no personal information, no chat transcripts. Project rules belong in this file, not in `.everkeep/`.
@@ -122,4 +123,5 @@ Work memory holds **work only**. Anything personal stays in the companion memory
 
 ## Level History
 - 2026-12-14 v2: adds the project work memory `.everkeep/` and the `AGENTS.md` block, so any harness can resume the work without the companion being called; commit/ignore/team chosen from the repo's visibility [claude-code]
+- 2026-12-14 v4: block: `decisions.md` only for real choices (agents logged trivial ones); how to create a missing `state.md` / `log.md` in a team clone (PiG invented its own format) [claude-code]
 - 2026-12-14 v3: step 12 commits the memory root through `git.md`, like every save; a test left `projects/<folder-name>.md` uncommitted [claude-code]
