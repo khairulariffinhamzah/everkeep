@@ -542,7 +542,10 @@ def apply(memory, results, tpl, setup_line, values, dirty):
                and os.path.exists(os.path.join(memory, *p.split("/")))]
     if unsafe:
         stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
-        backup = os.path.join(os.path.dirname(memory), os.path.basename(memory) + "-backup-" + stamp)
+        # In the temp folder, never next to the memory: for a memory at a drive root
+        # (C:/Alexis) "next to it" would be the drive root itself.
+        name = re.sub(r"[^A-Za-z0-9_.-]", "_", os.path.basename(os.path.normpath(memory))) or "memory"
+        backup = tempfile.mkdtemp(prefix=f"everkeep-backup-{name}-{stamp}-")
         for rel in unsafe:
             src = os.path.join(memory, *rel.split("/"))
             dst = os.path.join(backup, *rel.split("/"))
@@ -695,7 +698,8 @@ def print_report(r, args):
         print("Resolve each with the user, write the result into the memory file, then run "
               "--apply --resolved <file> ...")
     if r["backup_dir"]:
-        print(f"\nBackup of the changed files git could not restore: {r['backup_dir']}")
+        print(f"\nBackup of the changed files git could not restore: {r['backup_dir']}"
+              "\n(in the temp folder; delete it once the update looks right)")
     if r["applied"]:
         if r["record_written"]:
             print("\nSETUP.md: template record updated.")

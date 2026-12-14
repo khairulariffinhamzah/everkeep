@@ -15,7 +15,7 @@ The memory root is the folder that contains `EVERKEEP.md`, as named in the conne
 
 ### Step 2: Clean state
 If the memory root is a git repo, run `git -C <memory root> status --porcelain`. If anything is uncommitted, offer to commit it first through `skills/git.md`, so the update can be undone with git. If the user says no, the script skips those files.
-If it is not a git repo, the script copies every file it changes into a backup folder next to the memory root.
+If it is not a git repo, the script copies every file it changes into a backup folder in the system temp folder (`everkeep-backup-<memory>-<time>-…`), never inside or next to the memory root. The same happens for uncommitted files it writes (`--force`, `--resolved`). Tell the user the path; it can be deleted once the update looks right.
 
 ### Step 3: Get the latest template
 Clone it into a temp folder **outside** the memory root, never inside it (full history, not `--depth 1`):
