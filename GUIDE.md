@@ -1,5 +1,7 @@
 # Everkeep user guide
 
+**English** · [Bahasa Melayu](GUIDE.ms.md)
+
 This guide walks you through Everkeep from the first setup to everyday use. The [README](README.md) is the short version; the full command list is in `skills/README.md`.
 
 The examples use a companion called **Mira** and a user called **Ali**. Use your own names.

@@ -129,7 +129,7 @@ EVERKEEP.md              entry point: wake-up, commands, shared-brain rules
 AGENTS.md / CLAUDE.md    instructions when an agent opens this memory folder
 SETUP.md                 setup wizard (run by the agent)
 UPDATE.md                update guide (`update everkeep`), CHANGELOG.md: what's new
-GUIDE.md                 user guide: setup, a typical day, projects, troubleshooting
+GUIDE.md                 user guide: setup, a typical day, projects, troubleshooting (BM: GUIDE.ms.md)
 LICENSE                  MIT
 core/
   identity.md            who the AI is

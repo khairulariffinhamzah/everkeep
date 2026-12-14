@@ -40,7 +40,7 @@ borang tempahan dah siap, butang WhatsApp seterusnya. Sambung?
 2. Buka folder itu dalam coding agent anda dan taip: **`setup`**
 3. Jawab beberapa soalan. Selepas itu, buka sesi baru di mana-mana agent yang bersambung, dari mana-mana folder, dan taip nama AI anda.
 
-Panduan penuh langkah demi langkah (dalam English): [GUIDE.md](GUIDE.md).
+Panduan penuh langkah demi langkah: [GUIDE.ms.md](GUIDE.ms.md).
 
 > ⚠️ **Memori anda peribadi.** Kalau anda `git clone` templat ini, jangan push memori ke repo awam. Setup akan membantu anda tukar ke repo **private** sendiri.
 
@@ -129,7 +129,7 @@ EVERKEEP.md             pintu masuk: bangun, kata kunci, peraturan otak berkongs
 AGENTS.md / CLAUDE.md   arahan bila agent dibuka dalam folder memori ini
 SETUP.md                wizard persediaan (dijalankan oleh agent)
 UPDATE.md               panduan kemas kini (`update everkeep`), CHANGELOG.md: apa yang baru
-GUIDE.md                panduan pengguna penuh (English)
+GUIDE.md / GUIDE.ms.md  panduan pengguna penuh (English / BM)
 LICENSE                 MIT
 core/
   identity.md           siapa AI ini
